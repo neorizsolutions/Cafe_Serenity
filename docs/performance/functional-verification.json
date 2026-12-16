@@ -1,0 +1,188 @@
+[
+  {
+    "device": "mobile",
+    "route": "/",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "Café Serenity — Biriyani and Kerala snacks in Kakkanad, Kochi",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/cafe-menu",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "Our menu",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/about",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "About Café Serenity",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/contact",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "Let’s make ita café kind of day.",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/blog",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "Food Guide",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/faq",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "A few thingsyou might wonder.",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/design-preview",
+    "width": 390,
+    "scrollWidth": 390,
+    "h1": "Café Serenity — Biriyani and Kerala snacks in Kakkanad, Kochi",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "route": "/design-preview/vada",
+    "width": 390,
+    "scrollWidth": 390,
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "mobile",
+    "menuSearch": "passed",
+    "categoryFilters": "4 passed",
+    "portionSelectors": "8 passed",
+    "imageViewers": "23 passed (close button and Escape)",
+    "navigation": "passed",
+    "contacts": [
+      "https://wa.me/919388262626",
+      "tel:09388262626",
+      "https://wa.me/919388262626",
+      "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Serenity%20Near%20Civil%20Station%2C%20Echamuku%2C%20Kunnumpuram%2C%20Kakkanad%2C%20Kochi%2C%20Kerala%20682030",
+      "tel:+919388262626",
+      "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Serenity%20Near%20Civil%20Station%2C%20Echamuku%2C%20Kunnumpuram%20Kakkanad%20Kochi"
+    ],
+    "faq": "passed",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "device": "desktop",
+    "route": "/",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "Café Serenity — Biriyani and Kerala snacks in Kakkanad, Kochi",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/cafe-menu",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "Our menu",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/about",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "About Café Serenity",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/contact",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "Let’s make ita café kind of day.",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/blog",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "Food Guide",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/faq",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "A few thingsyou might wonder.",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/design-preview",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "h1": "Café Serenity — Biriyani and Kerala snacks in Kakkanad, Kochi",
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "route": "/design-preview/vada",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "images": "all loaded after scrolling"
+  },
+  {
+    "device": "desktop",
+    "menuSearch": "passed",
+    "categoryFilters": "4 passed",
+    "portionSelectors": "8 passed",
+    "imageViewers": "23 passed (close button and Escape)",
+    "navigation": "passed",
+    "contacts": [
+      "https://wa.me/919388262626",
+      "tel:09388262626",
+      "https://wa.me/919388262626",
+      "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Serenity%20Near%20Civil%20Station%2C%20Echamuku%2C%20Kunnumpuram%2C%20Kakkanad%2C%20Kochi%2C%20Kerala%20682030",
+      "tel:+919388262626",
+      "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Serenity%20Near%20Civil%20Station%2C%20Echamuku%2C%20Kunnumpuram%20Kakkanad%20Kochi"
+    ],
+    "faq": "passed",
+    "errors": [],
+    "failed": []
+  },
+  {
+    "width": 320,
+    "overflow": "none on all public pages"
+  },
+  {
+    "width": 360,
+    "overflow": "none on all public pages"
+  },
+  {
+    "width": 768,
+    "overflow": "none on all public pages"
+  },
+  {
+    "width": 1024,
+    "overflow": "none on all public pages"
+  },
+  {
+    "reducedMotion": "all 3 scene controls load images; passed"
+  },
+  {
+    "redirects": "8 legacy paths passed"
+  }
+]

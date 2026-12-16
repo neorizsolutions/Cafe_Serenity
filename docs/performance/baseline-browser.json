@@ -1,0 +1,64 @@
+[
+  {
+    "device": "mobile",
+    "errors": [],
+    "sections": 4,
+    "fonts": [
+      {
+        "family": "Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "Geist Fallback",
+        "status": "loaded"
+      }
+    ]
+  },
+  {
+    "device": "desktop",
+    "errors": [],
+    "sections": 4,
+    "fonts": [
+      {
+        "family": "Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "Geist",
+        "status": "unloaded"
+      },
+      {
+        "family": "Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "Geist",
+        "status": "loaded"
+      },
+      {
+        "family": "Geist Fallback",
+        "status": "loaded"
+      }
+    ]
+  }
+]

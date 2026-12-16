@@ -1,9 +1,11 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
+import responsiveImageLoader from '@/lib/responsive-image-loader';
+import MotionFeatures from '../MotionFeatures';
 
-import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m as motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './CircleHero.module.css';
 import { vadaPose } from './vadaMotion';
@@ -25,22 +27,46 @@ function Chapter({ index, progress, active }: { index: number; progress: MotionV
   </motion.div>;
 }
 
-function DispersingVada({ progress, index }: { progress: MotionValue<number>; index: number }) {
+function DispersingVada({ progress, index, onLoad }: { progress: MotionValue<number>; index: number; onLoad: () => void }) {
   const x = useTransform(progress, p => `${vadaPose(p, index).x}%`);
   const y = useTransform(progress, p => `${vadaPose(p, index).y}%`);
   const rotate = useTransform(progress, p => vadaPose(p, index).rotate);
   const scale = useTransform(progress, p => vadaPose(p, index).scale);
   const opacity = useTransform(progress, p => vadaPose(p, index).opacity);
   return <motion.div data-vada={index} className={`${styles.food} ${styles.vada}`} style={{ x, y, rotate, scale, opacity, zIndex: index === 2 ? 3 : index === 0 ? 2 : 1 }}>
-    <Image src="/images/motion-study/hero-circle-vada.webp" alt="" width={1254} height={1254} sizes="(max-width: 700px) 38vw, 24vw" loading="eager" fetchPriority="high" />
+    <Image loader={responsiveImageLoader} src="/images/motion-study/hero-circle-vada.webp" alt="" width={1254} height={1254} sizes="(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23.32vw, 33.44svh)" loading="eager" fetchPriority="high" onLoad={index === 0 ? onLoad : undefined} />
   </motion.div>;
 }
 export default function CircleHero({ forceReducedMotion = false }: { forceReducedMotion?: boolean }) {
+  return <MotionFeatures><HeroScenes forceReducedMotion={forceReducedMotion} /></MotionFeatures>;
+}
+
+function HeroScenes({ forceReducedMotion }: { forceReducedMotion: boolean }) {
   const region = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const reduced = forceReducedMotion || Boolean(prefersReducedMotion);
   const [active, setActive] = useState(0);
   const [loadedThrough, setLoadedThrough] = useState(0);
+  const warmedImages = useRef<HTMLImageElement[]>([]);
+  const warmNextScene = () => {
+    if (warmedImages.current.length) return;
+    // Warm files without mounting hidden animation/SVG/filter trees during startup.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      for (const [src, width, height] of [
+        ['/images/motion-study/hero-chaaya-empty.webp', 1118, 1407],
+        ['/images/motion-study/hero-sculpted-chaaya.webp', 1220, 1289],
+      ] as const) {
+        const { props } = getImageProps({ src, width, height, alt: '', loader: responsiveImageLoader, sizes: '(max-width:700px) 65vw, 38vw' });
+        const image = new window.Image();
+        image.fetchPriority = 'low';
+        image.decoding = 'async';
+        image.sizes = props.sizes ?? '';
+        image.srcset = props.srcSet ?? '';
+        image.src = props.src;
+        warmedImages.current.push(image);
+      }
+    }));
+  };
   const { scrollYProgress } = useScroll({ target: region, offset: ['start start', 'end end'] });
   // The same food beats are scrubbed directly by scroll position: no timer or inertia.
   const scrollProgress = useTransform(scrollYProgress, FOOD_TOUR_TIMES, FOOD_TOUR_VALUES);
@@ -49,9 +75,8 @@ export default function CircleHero({ forceReducedMotion = false }: { forceReduce
   useMotionValueEvent(progress, 'change', value => {
     const next = value < .32 ? 0 : value < .74 ? 1 : 2;
     if (next !== active) setActive(next);
-
-    // Mount each later scene ahead of its entrance and keep it ready for reverse scrolling.
-    const upcoming = value >= .5 ? 2 : value > .115 ? 1 : 0;
+    // Start the next scene well before its first visible animation frame.
+    const upcoming = reduced ? next : value >= .35 ? 2 : value > .11 ? 1 : 0;
     if (upcoming > loadedThrough) setLoadedThrough(upcoming);
   });
   const backgroundColor = useTransform(progress, [0, .21, .43, .62, .84, 1], ['#294b3b', '#294b3b', '#573426', '#573426', '#ac3f25', '#ac3f25']);
@@ -66,7 +91,7 @@ export default function CircleHero({ forceReducedMotion = false }: { forceReduce
         <h1 id="hero-heading" className={styles.accessibleNote}>Café Serenity — Biriyani and Kerala snacks in Kakkanad, Kochi</h1>
         <div className={styles.copy}><div className={styles.chapters}>{chapters.map((_, index) => <Chapter key={index} index={index} progress={progress} active={active === index} />)}</div></div>
         <div className={styles.visual} aria-hidden="true">
-          {[0, 1, 2].map(index => <DispersingVada key={index} progress={progress} index={index} />)}
+          {[0, 1, 2].map(index => <DispersingVada key={index} progress={progress} index={index} onLoad={warmNextScene} />)}
           {loadedThrough >= 1 && <TeaPour progress={progress} reduced={reduced} />}
           {loadedThrough >= 2 && <BiriyaniBuild progress={progress} reduced={reduced} />}
         </div>

@@ -20,7 +20,7 @@ export default function MenuExplorer() {
     if (!dishes.length) return null;
     return <section key={collection.id} id={collection.id === 'biriyani' ? 'category-biriyani' : `collection-${collection.id}`} className="editorial-menu-collection" data-collection={collection.id} aria-labelledby={`heading-${collection.id}`}>
       <div className="editorial-collection-intro"><h2 id={`heading-${collection.id}`}>{collection.label}</h2></div>
-      <div className="editorial-menu-grid">{dishes.map(item => <MenuCard key={item.id} item={item} />)}</div>
+      <div className="editorial-menu-grid">{dishes.map((item, index) => <MenuCard key={item.id} item={item} eager={index < 3 && (collection.id === 'biriyani' || category !== 'all' || Boolean(needle))} />)}</div>
     </section>;
   }
   return <>

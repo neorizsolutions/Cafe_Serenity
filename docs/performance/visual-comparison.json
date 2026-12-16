@@ -1,0 +1,24 @@
+[
+  {
+    "device": "mobile",
+    "region": {
+      "left": 0,
+      "top": 80,
+      "width": 390,
+      "height": 300
+    },
+    "differentChannels": 0,
+    "totalChannels": 351000
+  },
+  {
+    "device": "desktop",
+    "region": {
+      "left": 0,
+      "top": 80,
+      "width": 700,
+      "height": 300
+    },
+    "differentChannels": 0,
+    "totalChannels": 630000
+  }
+]

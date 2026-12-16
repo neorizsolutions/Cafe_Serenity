@@ -1,9 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/common/AheadImage';
+import MotionFeatures from './MotionFeatures';
 import Link from 'next/link';
-import { easeOut, motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { easeOut, m as motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { CAFE_ITEMS } from '@/data/cafe-menu/items';
 import styles from './FeaturedFoodCards.module.css';
 
@@ -119,10 +120,12 @@ function FeaturedFoodCard({ card }: { card: (typeof CARDS)[number] }) {
 
 export default function FeaturedFoodCards() {
   return (
+    <MotionFeatures>
     <div className={styles.grid}>
       {CARDS.map((card) => (
         <FeaturedFoodCard key={card.kind} card={card} />
       ))}
     </div>
+    </MotionFeatures>
   );
 }

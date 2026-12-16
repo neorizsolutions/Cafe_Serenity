@@ -1,9 +1,10 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/common/AheadImage';
+import MotionFeatures from './MotionFeatures';
 import Link from 'next/link';
-import { easeOut, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { easeOut, m as motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import styles from './EarlyMorningStory.module.css';
 
 const ASSEMBLY = '/images/cutouts/breakfast-assembly';
@@ -27,18 +28,22 @@ function BreakfastPiece({
 }) {
   const range = [piece.start, piece.start + 0.42];
   const opacity = useTransform(progress, [piece.start, piece.start + 0.16], [0, 1], { ease: easeOut });
-  const left = useTransform(progress, range, [piece.fromLeft + '%', piece.left + '%'], { ease: easeOut });
-  const top = useTransform(progress, range, [piece.fromTop + '%', piece.top + '%'], { ease: easeOut });
-  const width = useTransform(progress, range, ['21%', piece.width + '%'], { ease: easeOut });
+  // Match the original moving box's centre using transforms instead of relayout.
+  const x = useTransform(progress, range, [((piece.fromLeft - piece.left + (21 - piece.width) / 2) / piece.width) * 100 + '%', '0%'], { ease: easeOut });
+  const y = useTransform(progress, range, [(((piece.fromTop - piece.top) * 649 / 915 + (21 - piece.width) / 2) / piece.width) * 100 + '%', '0%'], { ease: easeOut });
+  const scale = useTransform(progress, range, [21 / piece.width, 1], { ease: easeOut });
   const rotate = useTransform(progress, range, [piece.turn, 0], { ease: easeOut });
 
   return (
     <motion.div
       className={styles.piece}
       style={{
-        left: reduced ? piece.left + '%' : left,
-        top: reduced ? piece.top + '%' : top,
-        width: reduced ? piece.width + '%' : width,
+        left: piece.left + '%',
+        top: piece.top + '%',
+        width: piece.width + '%',
+        x: reduced ? 0 : x,
+        y: reduced ? 0 : y,
+        scale: reduced ? 1 : scale,
         rotate: reduced ? 0 : rotate,
         opacity: reduced ? 1 : opacity,
       }}
@@ -55,6 +60,10 @@ function BreakfastPiece({
 }
 
 export default function EarlyMorningStory() {
+  return <MotionFeatures><MorningStory /></MotionFeatures>;
+}
+
+function MorningStory() {
   const stage = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({

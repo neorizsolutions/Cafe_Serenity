@@ -1,0 +1,25 @@
+{
+  "mobileInitialRequests": [
+    "http://127.0.0.1:3000/images/responsive/cafe-serenity-shop-logo-7fcc54de4081/384.webp",
+    "http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/320.webp",
+    "http://127.0.0.1:3000/images/responsive/hero-chaaya-empty-fac656f62fb5/560.webp",
+    "http://127.0.0.1:3000/images/responsive/hero-sculpted-chaaya-7a70abb9031c/560.webp"
+  ],
+  "slowMobileBlankSamples": [],
+  "heroHoldAndReverse": "passed",
+  "internalLinks": [
+    "/",
+    "/cafe-menu",
+    "/about",
+    "/blog",
+    "/contact",
+    "/cafe-menu#category-biriyani",
+    "/cafe-menu#collection-savouries",
+    "/cafe-menu#collection-sweets",
+    "/faq",
+    "/blog#sweet-and-savoury"
+  ],
+  "noJavaScriptFallback": "passed",
+  "imageCache": "public, max-age=31536000, immutable",
+  "notFound": "404 passed"
+}

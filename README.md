@@ -29,7 +29,7 @@ Open [the local site](http://127.0.0.1:3000/). For a production preview, run `np
 
 ## Approved hero
 
-`src/components/home/Hero.tsx` renders the shared `CircleHero` under `src/components/home/food-hero/`. The same component appears on `/design-preview`. The sequence is Vada disassembly, Chaaya pouring, then Kerala biriyani assembly. Motion tracks the scroll position, holds when scrolling stops and reverses when scrolling upward. Reduced-motion users get static scene controls. The live layers use transparent WebP exports under `public/images/motion-study/`. The original PNGs are retained, and later scenes load ahead of their scroll entrances.
+`src/components/home/Hero.tsx` renders the shared `CircleHero` under `src/components/home/food-hero/`. The same component appears on `/design-preview`. The sequence is Vada disassembly, Chaaya pouring, then Kerala biriyani assembly. Motion tracks the scroll position, holds when scrolling stops and reverses when scrolling upward. Reduced-motion users get static scene controls. The live layers use transparent WebP exports under `public/images/motion-study/`. The original PNGs and WebPs are retained. The opening Vada loads eagerly at high priority; Chaaya image files warm after the opening image paints, without mounting its hidden animation/SVG tree; the scene mounts as scrolling approaches it and Biriyani warms during the tea scene. Reduced-motion controls load the selected scene immediately. Tiny inline previews cover download delays without changing the final artwork. Homepage breakfast, menu previews and menu cards share an advance loader that starts requests 2,000px before the viewport, with native lazy loading as the no-JavaScript fallback. The first three menu cards load eagerly.
 
 For below-hero work, preserve the hero artwork, copy, semantic H1, mobile sizing, header height and matching backgrounds. The back-to-top control stays hidden while the hero is visible.
 
@@ -40,10 +40,19 @@ For below-hero work, preserve the hero artwork, copy, semantic H1, mobile sizing
 - The active dish artwork lives in `public/images/menu-hd/` with 23 active WebP images and an asset manifest in `ASSETS.json`. Show each snack or sweet as a single piece on a transparent background. Biriyani keeps its full charcoal plate and transparent surround. The generated artwork is illustrative. See the [menu artwork notes](docs/design-prototypes/menu-clarity-2026-11-05.md) and [review sheet](docs/design-prototypes/menu-clarity-review.jpg).
 - Use charcoal, brand gold `#F8C548`, warm cream and the existing green, tea brown and terracotta accents. Keep food prominent and copy concise.
 
+## Image delivery and performance
+
+- `scripts/generate-responsive-images.mjs` generates lossless responsive WebP variants under `public/images/responsive/` and records original hashes and dimensions in `src/lib/responsive-images.json`. Sources stay untouched, aspect ratios stay intact, and exports never upscale. Run `npm run images:generate` after changing active artwork, then `npm run images:verify`. Generation takes several minutes.
+- `src/lib/responsive-image-loader.ts` selects pre-generated sizes without runtime recompression. Versioned URLs receive one-year immutable caching; HTML retains its normal revalidation behavior. Lossless derivatives use more disk space and bytes than lossy encodes at the same size, so accurate sizing and advance loading matter.
+- The former global `src/app/loading.tsx` spinner is retained as `src/components/layout/RouteLoading.tsx` for future data-driven routes. Static public pages render their content directly without a full-page loading boundary.
+- Homepage motion uses `MotionFeatures.tsx` and the lightweight `m` components, excluding drag and layout animation features. Breakfast assembly uses transforms instead of changing box geometry during scrolling. Geist remains self-hosted by `next/font` with Latin preload, swap and adjusted fallback metrics.
+- Performance measurements, desktop/mobile screenshots and verification results are in [the local performance report](docs/performance/REPORT.md) and [the LCP follow-up](docs/performance/LCP.md) and [the final readiness check](docs/performance/READINESS.md). Run production audits against `npm start`, never the development server.
+
 ## Verify changes
 
 ```powershell
 npm run lint
+npm run images:verify
 node --test src/data/cafe-menu/collections.test.mjs src/data/cafe-menu/menu-assets.test.mjs
 npm run build
 ```

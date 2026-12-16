@@ -1,0 +1,14 @@
+{
+  "status": "not-ready-lcp-unresolved",
+  "localOnly": true,
+  "lcpMs": 2344.1117000000004,
+  "performance": 95,
+  "blockingMs": 192.44415000000004,
+  "cls": 0,
+  "transferBytes": 668030,
+  "cpuBenchmarks": [
+    1343.5,
+    1381.5,
+    1514.5
+  ]
+}

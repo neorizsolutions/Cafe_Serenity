@@ -1,0 +1,489 @@
+[
+  {
+    "device": "mobile",
+    "resources": [
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2",
+        "duration": 47.299999999813735,
+        "transferSize": 29588
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/357jo8ia9pq_v.css",
+        "duration": 84.30000000004657,
+        "transferSize": 23042
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/image?url=%2Fimages%2Fmotion-study%2Fhero-circle-vada.webp&w=256&q=75",
+        "duration": 150.30000000004657,
+        "transferSize": 13072
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/32dr6svdvjn0h.css",
+        "duration": 169.10000000009313,
+        "transferSize": 4460
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1vd3biehm0nus.js",
+        "duration": 82.69999999995343,
+        "transferSize": 9532
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/27jktro2p5rq9.js",
+        "duration": 117,
+        "transferSize": 9959
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1mfjqidm5qp0a.js",
+        "duration": 149.29999999981374,
+        "transferSize": 40220
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/0iec5q4ack_04.js",
+        "duration": 168.5,
+        "transferSize": 72583
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/turbopack-0_1lehc6f-2ge.js",
+        "duration": 49.9000000001397,
+        "transferSize": 4856
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/05o1dig96r1-j.js",
+        "duration": 83.19999999995343,
+        "transferSize": 4235
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/0o43cfs-hxf4i.js",
+        "duration": 113.9000000001397,
+        "transferSize": 9953
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/2y-hq41ulsd7u.js",
+        "duration": 117.19999999995343,
+        "transferSize": 10957
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/14mrh2-p_w84d.js",
+        "duration": 144.5,
+        "transferSize": 13687
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1-caiphhzfb8e.js",
+        "duration": 115.89999999990687,
+        "transferSize": 52412
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/images/cafe-serenity-shop-logo.png",
+        "duration": 98.9000000001397,
+        "transferSize": 402056
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/favicon.ico?favicon.07c9m39_ut5pk.ico",
+        "duration": 48.699999999953434,
+        "transferSize": 5227
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/?_rsc=7h4NYy5eoyMcNlUN",
+        "duration": 48.4000000001397,
+        "transferSize": 1268
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/?_rsc=yIp22O3xgPPxC28X",
+        "duration": 52.699999999953434,
+        "transferSize": 2700
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/?_rsc=8nTjltbQWvg6NcbE",
+        "duration": 48.699999999953434,
+        "transferSize": 1625
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/media/7178b3e590c64307-s.21jp631_3pja2.woff2",
+        "duration": 65.0999999998603,
+        "transferSize": 16840
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "device": "desktop",
+    "resources": [
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2",
+        "duration": 48.4000000001397,
+        "transferSize": 29588
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/image?url=%2Fimages%2Fmotion-study%2Fhero-circle-vada.webp&w=384&q=75",
+        "duration": 157.5999999998603,
+        "transferSize": 28172
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/357jo8ia9pq_v.css",
+        "duration": 69.39999999990687,
+        "transferSize": 23042
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/32dr6svdvjn0h.css",
+        "duration": 72,
+        "transferSize": 4460
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1vd3biehm0nus.js",
+        "duration": 158.10000000009313,
+        "transferSize": 9532
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/turbopack-0_1lehc6f-2ge.js",
+        "duration": 70.39999999990687,
+        "transferSize": 4856
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/27jktro2p5rq9.js",
+        "duration": 71.10000000009313,
+        "transferSize": 9959
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1mfjqidm5qp0a.js",
+        "duration": 133.5,
+        "transferSize": 40220
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/0iec5q4ack_04.js",
+        "duration": 135.10000000009313,
+        "transferSize": 72583
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/2y-hq41ulsd7u.js",
+        "duration": 134.29999999981374,
+        "transferSize": 10957
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/14mrh2-p_w84d.js",
+        "duration": 133,
+        "transferSize": 13687
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/0o43cfs-hxf4i.js",
+        "duration": 157.4000000001397,
+        "transferSize": 9953
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/05o1dig96r1-j.js",
+        "duration": 134.5,
+        "transferSize": 4235
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1-caiphhzfb8e.js",
+        "duration": 156.5999999998603,
+        "transferSize": 52412
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/images/cafe-serenity-shop-logo.png",
+        "duration": 101.30000000004657,
+        "transferSize": 402056
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/contact?_rsc=5CB68i4pnAekjehf",
+        "duration": 357.60000000009313,
+        "transferSize": 729
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/blog?_rsc=5CB68i4pnAekjehf",
+        "duration": 290.79999999981374,
+        "transferSize": 780
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/about?_rsc=5CB68i4pnAekjehf",
+        "duration": 357.60000000009313,
+        "transferSize": 781
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/cafe-menu?_rsc=5CB68i4pnAekjehf",
+        "duration": 285.9000000001397,
+        "transferSize": 785
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/favicon.ico?favicon.07c9m39_ut5pk.ico",
+        "duration": 44.199999999953434,
+        "transferSize": 5227
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/media/7178b3e590c64307-s.21jp631_3pja2.woff2",
+        "duration": 85.69999999995343,
+        "transferSize": 16840
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/1p4gj7wfh9unf.css",
+        "duration": 43.39999999990687,
+        "transferSize": 832
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/cafe-menu?_rsc=7h4NYy5eoyMcNlUN",
+        "duration": 359.5999999998603,
+        "transferSize": 1238
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/cafe-menu?_rsc=yIp22O3xgPPxC28X",
+        "duration": 392,
+        "transferSize": 2688
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/313pt6wz371r3.css",
+        "duration": 65,
+        "transferSize": 1028
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/contact?_rsc=7h4NYy5eoyMcNlUN",
+        "duration": 323.29999999981374,
+        "transferSize": 1222
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/2gl3laa9c-uuo.css",
+        "duration": 69.39999999990687,
+        "transferSize": 922
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/contact?_rsc=JFWGu_dmBAb9P0LW",
+        "duration": 322.10000000009313,
+        "transferSize": 745
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/contact?_rsc=BiuOixuigeBXVJn7",
+        "duration": 469.10000000009313,
+        "transferSize": 1631
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/_next/static/chunks/3nlwaoq-uqir_.js",
+        "duration": 45.800000000046566,
+        "transferSize": 4458
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/blog?_rsc=7h4NYy5eoyMcNlUN",
+        "duration": 305.69999999995343,
+        "transferSize": 1272
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/blog?_rsc=XuRAQlwoBb3DBgw_",
+        "duration": 321.4000000001397,
+        "transferSize": 745
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/blog?_rsc=Npvf18QV6N2pz_RZ",
+        "duration": 320.60000000009313,
+        "transferSize": 2244
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/about?_rsc=7h4NYy5eoyMcNlUN",
+        "duration": 286.80000000004657,
+        "transferSize": 1216
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/about?_rsc=n4tDNspjD4yS_Xnd",
+        "duration": 360,
+        "transferSize": 745
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/about?_rsc=hzcUC6YqarYE9pKE",
+        "duration": 310,
+        "transferSize": 1759
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/cafe-menu?_rsc=F-a2kpr7pdWrgLtt",
+        "duration": 341.60000000009313,
+        "transferSize": 739
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/cafe-menu?_rsc=BVFvAXc5lHA75O0X",
+        "duration": 279.10000000009313,
+        "transferSize": 1147
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/?_rsc=7h4NYy5eoyMcNlUN",
+        "duration": 48,
+        "transferSize": 1268
+      },
+      {
+        "name": "https://cafeserenity.neorizsolutions.com/?_rsc=8nTjltbQWvg6NcbE",
+        "duration": 53.799999999813735,
+        "transferSize": 1625
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "path": "/",
+    "status": 200,
+    "headers": {
+      "accept-ranges": "bytes",
+      "access-control-allow-origin": "*",
+      "age": "167535",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "connection": "close",
+      "content-disposition": "inline",
+      "content-length": "53024",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Wed, 16 Dec 2026 18:44:52 GMT",
+      "etag": "\"bcbae7460bd57ec0c49e668fb58a48c3\"",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+      "x-matched-path": "/",
+      "x-nextjs-prerender": "1",
+      "x-nextjs-stale-time": "300",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::6w9sq-1797446692220-c99b1c672e4f"
+    }
+  },
+  {
+    "path": "/images/cafe-serenity-shop-logo.png",
+    "status": 200,
+    "headers": {
+      "accept-ranges": "bytes",
+      "access-control-allow-origin": "*",
+      "age": "28684",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "connection": "close",
+      "content-disposition": "inline; filename=\"cafe-serenity-shop-logo.png\"",
+      "content-length": "401756",
+      "content-type": "image/png",
+      "date": "Wed, 16 Dec 2026 18:44:52 GMT",
+      "etag": "\"8f34e80bf926d79e9b4bae6e398bddc6\"",
+      "last-modified": "Wed, 16 Dec 2026 10:46:47 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-matched-path": "/images/cafe-serenity-shop-logo.png",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::m79sn-1797446692374-2578b90651ed"
+    }
+  },
+  {
+    "path": "/images/motion-study/hero-circle-vada.webp",
+    "status": 200,
+    "headers": {
+      "accept-ranges": "bytes",
+      "access-control-allow-origin": "*",
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "connection": "close",
+      "content-disposition": "inline; filename=\"hero-circle-vada.webp\"",
+      "content-length": "449146",
+      "content-type": "image/webp",
+      "date": "Wed, 16 Dec 2026 18:44:53 GMT",
+      "etag": "\"c08d21420e5053c04703aae47a8be796\"",
+      "last-modified": "Wed, 16 Dec 2026 18:44:52 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-matched-path": "/images/motion-study/hero-circle-vada.webp",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::8x6jw-1797446692541-b331e95d6f26"
+    }
+  },
+  {
+    "path": "/_next/image?url=%2Fimages%2Fmotion-study%2Fhero-circle-vada.webp&w=384&q=75",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "age": "0",
+      "cache-control": "public, max-age=0, must-revalidate",
+      "connection": "close",
+      "content-disposition": "attachment; filename=\"hero-circle-vada.jpg\"",
+      "content-length": "18971",
+      "content-security-policy": "script-src 'none'; frame-src 'none'; sandbox;",
+      "content-type": "image/jpeg",
+      "date": "Wed, 16 Dec 2026 18:44:53 GMT",
+      "last-modified": "Wed, 16 Dec 2026 10:47:54 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "vary": "Accept",
+      "x-matched-path": "/images/motion-study/hero-circle-vada.webp",
+      "x-vercel-cache": "MISS",
+      "x-vercel-id": "bom1::ctp4w-1797446693223-5066f372495d"
+    }
+  },
+  {
+    "path": "/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2",
+    "status": 200,
+    "headers": {
+      "accept-ranges": "bytes",
+      "access-control-allow-origin": "*",
+      "age": "28686",
+      "cache-control": "public,max-age=31536000,immutable",
+      "connection": "close",
+      "content-disposition": "inline; filename=\"caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2\"",
+      "content-length": "29288",
+      "content-type": "font/woff2",
+      "date": "Wed, 16 Dec 2026 18:44:53 GMT",
+      "etag": "\"f4634c3bc1fa7cb53247e1f2872adb5a\"",
+      "last-modified": "Wed, 16 Dec 2026 10:46:47 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-matched-path": "/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::jbm9k-1797446693700-ed6de112ca8d"
+    }
+  },
+  {
+    "path": "/_next/static/chunks/357jo8ia9pq_v.css",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "age": "28686",
+      "cache-control": "public,max-age=31536000,immutable",
+      "connection": "close",
+      "content-disposition": "inline; filename=\"357jo8ia9pq_v.css\"",
+      "content-encoding": "br",
+      "content-type": "text/css; charset=utf-8",
+      "date": "Wed, 16 Dec 2026 18:44:53 GMT",
+      "etag": "W/\"951c129763053040cf5d5a1737e9d6e5\"",
+      "last-modified": "Wed, 16 Dec 2026 10:46:47 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-matched-path": "/_next/static/chunks/357jo8ia9pq_v.css",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::2zqh9-1797446693848-9d156cb0ec26"
+    }
+  },
+  {
+    "path": "/_next/static/chunks/32dr6svdvjn0h.css",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "age": "795172",
+      "cache-control": "public,max-age=31536000,immutable",
+      "connection": "close",
+      "content-disposition": "inline; filename=\"32dr6svdvjn0h.css\"",
+      "content-encoding": "br",
+      "content-type": "text/css; charset=utf-8",
+      "date": "Wed, 16 Dec 2026 18:44:53 GMT",
+      "etag": "W/\"112c2b1b7e84030e36e01d33930d9277\"",
+      "last-modified": "Mon, 07 Dec 2026 13:52:01 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-matched-path": "/_next/static/chunks/32dr6svdvjn0h.css",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::g6rk7-1797446693992-3c304d2d7005"
+    }
+  },
+  {
+    "path": "/_next/static/chunks/1vd3biehm0nus.js",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "age": "795172",
+      "cache-control": "public,max-age=31536000,immutable",
+      "connection": "close",
+      "content-disposition": "inline; filename=\"1vd3biehm0nus.js\"",
+      "content-encoding": "br",
+      "content-type": "application/javascript; charset=utf-8",
+      "date": "Wed, 16 Dec 2026 18:44:54 GMT",
+      "etag": "W/\"c452ac5340b947b8bad84c1530e6864d\"",
+      "last-modified": "Mon, 07 Dec 2026 13:52:01 GMT",
+      "server": "Vercel",
+      "strict-transport-security": "max-age=63072000",
+      "x-matched-path": "/_next/static/chunks/1vd3biehm0nus.js",
+      "x-vercel-cache": "HIT",
+      "x-vercel-id": "bom1::qg86g-1797446694142-d22d75c9b8fb"
+    }
+  }
+]

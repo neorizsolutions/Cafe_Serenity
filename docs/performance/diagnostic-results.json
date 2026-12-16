@@ -1,0 +1,82 @@
+[
+  {
+    "name": "lcp-architecture-test",
+    "performance": 77,
+    "lcpMs": 2416.0474000000004,
+    "blockingMs": 885,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-clean-decode-test",
+    "performance": 95,
+    "lcpMs": 2622.2403999999997,
+    "blockingMs": 70.5,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-critical-complete-test",
+    "performance": 93,
+    "lcpMs": 2341.9413000000004,
+    "blockingMs": 246.5,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-critical-test",
+    "performance": 86,
+    "lcpMs": 2798.96735,
+    "blockingMs": 378,
+    "cls": 0.02689387284465895,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-floor-compressed-test",
+    "performance": 100,
+    "lcpMs": 1890.2383,
+    "blockingMs": 62.88085000000001,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-floor-test",
+    "performance": 97,
+    "lcpMs": 2427.4869,
+    "blockingMs": 0,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-hydration-test",
+    "performance": 84,
+    "lcpMs": 2427.8233,
+    "blockingMs": 554,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-one-copy-inline-test",
+    "performance": 79,
+    "lcpMs": 4122.0486,
+    "blockingMs": 319.48785,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-static-start-test",
+    "performance": 97,
+    "lcpMs": 2352.8912,
+    "blockingMs": 115.55439999999999,
+    "cls": 0,
+    "releaseCandidate": false
+  },
+  {
+    "name": "lcp-subset-test",
+    "performance": 91,
+    "lcpMs": 2615.411,
+    "blockingMs": 288.5000000000001,
+    "cls": 0.003022391210208654,
+    "releaseCandidate": false
+  }
+]

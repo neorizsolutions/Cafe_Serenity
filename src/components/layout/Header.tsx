@@ -21,7 +21,7 @@ export default function Header() {
   }, [open]);
   const links = [...NAVIGATION_LINKS.slice(0, 3), { label: 'Food Guide', href: '/blog' }, NAVIGATION_LINKS[3]];
   return <header className="brand-header">
-    <div className="brand-header-inner"><Link href="/" aria-label={`${BUSINESS_NAME} home`} onClick={() => setOpen(false)} className="brand-home"><BrandLogo /></Link>
+    <div className="brand-header-inner"><Link href="/" aria-label={`${BUSINESS_NAME} home`} onClick={() => setOpen(false)} className="brand-home"><BrandLogo eager /></Link>
       <nav className="brand-desktop-nav" aria-label="Main navigation">{links.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>)}</nav>
       <a href={CONTACT_DETAILS.whatsapp} target="_blank" rel="noopener noreferrer" className="brand-nav-cta">Talk to Us <span aria-hidden="true">↗</span></a>
       <button ref={toggle} className="brand-menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(value => !value)}><span aria-hidden="true">{open ? '✕' : '☰'}</span></button>

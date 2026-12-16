@@ -8,19 +8,30 @@ export default function ScrollToTop() {
   const pathname = usePathname();
 
   useEffect(() => {
+    const hero = document.querySelector('[data-food-hero]');
+    const bounds = hero?.getBoundingClientRect();
+    let heroVisible = Boolean(bounds && bounds.bottom > 0 && bounds.top < window.innerHeight);
+    let frame = 0;
     const toggleVisibility = () => {
-      const hero = document.querySelector('[data-food-hero]');
-      const bounds = hero?.getBoundingClientRect();
-      const heroVisible = Boolean(bounds && bounds.bottom > 0 && bounds.top < window.innerHeight);
       setIsVisible(window.scrollY > 400 && !heroVisible);
     };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(() => { frame = 0; toggleVisibility(); });
+    };
+    const observer = hero ? new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      schedule();
+    }) : undefined;
+    if (hero) observer?.observe(hero);
 
     toggleVisibility();
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
-    window.addEventListener('resize', toggleVisibility);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', toggleVisibility);
-      window.removeEventListener('resize', toggleVisibility);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
     };
   }, [pathname]);
   const scrollToTop = () => {
