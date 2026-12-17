@@ -1,0 +1,10 @@
+[
+  {
+    "view": "mobile",
+    "pixelIdentical": true
+  },
+  {
+    "view": "desktop",
+    "pixelIdentical": true
+  }
+]

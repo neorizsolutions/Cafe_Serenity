@@ -42,8 +42,8 @@ for (const source of sources.sort()) {
   manifest[source] = { directory, width, height, widths, sourceSha256, blurDataURL: `data:image/webp;base64,${preview.toString('base64')}` };
 }
 await writeFile(path.join(root, 'src/lib/responsive-images.json'), JSON.stringify(manifest, null, 2) + '\n');
-const { directory, width, widths } = manifest['/images/cafe-serenity-shop-logo.png'];
-await writeFile(path.join(root, 'src/lib/logo-image.json'), JSON.stringify({ directory, width, widths }) + '\n');
+const { directory, width, widths, blurDataURL } = manifest['/images/cafe-serenity-shop-logo.png'];
+await writeFile(path.join(root, 'src/lib/logo-image.json'), JSON.stringify({ directory, width, widths, blurDataURL }) + '\n');
 const delivery = Object.fromEntries(Object.entries(manifest).map(([source, asset]) => [source, {
   directory: asset.directory, width: asset.width, widths: asset.widths, blurDataURL: asset.blurDataURL,
 }]));

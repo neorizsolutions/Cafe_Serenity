@@ -1,9 +1,10 @@
 'use client';
 
-import { LazyMotion, domAnimation } from 'framer-motion';
+import { LazyMotion, domMin } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-// These scenes use transforms and opacity, with no drag, pan or layout features.
+// Scroll-linked styles need the renderer, not hover/tap/focus gesture listeners.
+// Keep animation support for the existing motion values and reduced-motion scenes.
 export default function MotionFeatures({ children }: { children: ReactNode }) {
-  return <LazyMotion features={domAnimation} strict>{children}</LazyMotion>;
+  return <LazyMotion features={domMin} strict>{children}</LazyMotion>;
 }

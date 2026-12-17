@@ -1,0 +1,378 @@
+{
+  "current-final": {
+    "runs": [
+      {
+        "run": 1,
+        "date": "2026-12-17T10:08:38.341Z",
+        "score": 96,
+        "lcp": 2410.4426999999996,
+        "fcp": 910.4427000000001,
+        "tbt": 149.5,
+        "cls": 0,
+        "bytes": 668098,
+        "benchmark": 2056.5,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "phases": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 5.129
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 66.415
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 15.121
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 560.028
+          }
+        ],
+        "protocols": [
+          "http/1.1"
+        ]
+      },
+      {
+        "run": 2,
+        "date": "2026-12-17T10:08:46.069Z",
+        "score": 98,
+        "lcp": 2334.5922,
+        "fcp": 909.5922,
+        "tbt": 34.5,
+        "cls": 0,
+        "bytes": 668098,
+        "benchmark": 2547.5,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "phases": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 4.708
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 11.521
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 9.28
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 167.621
+          }
+        ],
+        "protocols": [
+          "http/1.1"
+        ]
+      },
+      {
+        "run": 3,
+        "date": "2026-12-17T10:08:52.726Z",
+        "score": 98,
+        "lcp": 2409.9368,
+        "fcp": 909.9368,
+        "tbt": 32.5,
+        "cls": 0,
+        "bytes": 668098,
+        "benchmark": 2594,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "phases": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 5.21
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 28.017
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 5.871
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 117.214
+          }
+        ],
+        "protocols": [
+          "http/1.1"
+        ]
+      }
+    ],
+    "median": {
+      "score": 98,
+      "lcp": 2409.9368,
+      "fcp": 909.9368,
+      "tbt": 34.5,
+      "cls": 0,
+      "bytes": 668098,
+      "benchmark": 2547.5
+    }
+  },
+  "brotli-final": {
+    "runs": [
+      {
+        "run": 1,
+        "date": "2026-12-17T10:42:49.062Z",
+        "score": 97,
+        "lcp": 2340.1512000000002,
+        "fcp": 915.1512,
+        "tbt": 131.9244000000001,
+        "cls": 0,
+        "bytes": 636140,
+        "benchmark": 2407.5,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "phases": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 7.529
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 61.162
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 13.868
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 598.914
+          }
+        ],
+        "protocols": [
+          "http/1.1"
+        ]
+      },
+      {
+        "run": 2,
+        "date": "2026-12-17T10:42:57.111Z",
+        "score": 99,
+        "lcp": 2261.7321,
+        "fcp": 911.7321,
+        "tbt": 26,
+        "cls": 0,
+        "bytes": 636140,
+        "benchmark": 2276,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "phases": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 7.042
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 12.46
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 6.907
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 142.332
+          }
+        ],
+        "protocols": [
+          "http/1.1"
+        ]
+      },
+      {
+        "run": 3,
+        "date": "2026-12-17T10:43:03.798Z",
+        "score": 99,
+        "lcp": 2261.2899,
+        "fcp": 911.2899,
+        "tbt": 24.5,
+        "cls": 0,
+        "bytes": 636140,
+        "benchmark": 2623.5,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "phases": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 6.248
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 12.357
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 11.922
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 139.616
+          }
+        ],
+        "protocols": [
+          "http/1.1"
+        ]
+      }
+    ],
+    "median": {
+      "score": 99,
+      "lcp": 2261.7321,
+      "fcp": 911.7321,
+      "tbt": 26,
+      "cls": 0,
+      "bytes": 636140,
+      "benchmark": 2407.5
+    }
+  },
+  "applied": {
+    "current-after": {
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 2164,
+          "ttfb": 152.19999999995343,
+          "delay": 54.699999999953434,
+          "download": 1941.6999999999534,
+          "render": 15.400000000139698
+        },
+        {
+          "run": 2,
+          "lcp": 2180,
+          "ttfb": 151.80000000004657,
+          "delay": 68.39999999990687,
+          "download": 1939.5,
+          "render": 20.300000000046566
+        },
+        {
+          "run": 3,
+          "lcp": 2200,
+          "ttfb": 151.69999999995343,
+          "delay": 63.5,
+          "download": 1965.1999999999534,
+          "render": 19.600000000093132
+        }
+      ],
+      "median": {
+        "ttfb": 151.80000000004657,
+        "loadDelay": 63.5,
+        "download": 1941.6999999999534,
+        "renderDelay": 19.600000000093132
+      }
+    },
+    "brotli-http1": {
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 2104,
+          "ttfb": 152,
+          "delay": 50.10000000009313,
+          "download": 1887.8999999999069,
+          "render": 14
+        },
+        {
+          "run": 2,
+          "lcp": 2092,
+          "ttfb": 151.60000000009313,
+          "delay": 71,
+          "download": 1855.2000000001863,
+          "render": 14.199999999720603
+        },
+        {
+          "run": 3,
+          "lcp": 2088,
+          "ttfb": 151.3000000002794,
+          "delay": 55.89999999990687,
+          "download": 1864.1999999997206,
+          "render": 16.600000000093132
+        }
+      ],
+      "median": {
+        "ttfb": 151.60000000009313,
+        "loadDelay": 55.89999999990687,
+        "download": 1864.1999999997206,
+        "renderDelay": 14.199999999720603
+      }
+    },
+    "transport-h2": {
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 2468,
+          "ttfb": 152.40000000037253,
+          "delay": 57.39999999990687,
+          "download": 2075.600000000093,
+          "render": 182.59999999962747
+        },
+        {
+          "run": 2,
+          "lcp": 2452,
+          "ttfb": 151.79999999981374,
+          "delay": 54,
+          "download": 2078.600000000093,
+          "render": 167.60000000009313
+        },
+        {
+          "run": 3,
+          "lcp": 2452,
+          "ttfb": 151.6999999997206,
+          "delay": 47.40000000037253,
+          "download": 2092.5999999996275,
+          "render": 160.3000000002794
+        }
+      ],
+      "median": {
+        "ttfb": 151.79999999981374,
+        "loadDelay": 54,
+        "download": 2078.600000000093,
+        "renderDelay": 167.60000000009313
+      }
+    }
+  }
+}

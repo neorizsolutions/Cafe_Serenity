@@ -1,0 +1,648 @@
+{
+  "current-live": {
+    "runs": [
+      {
+        "run": 1,
+        "date": "2026-12-17T09:54:26.892Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 1868.5,
+        "score": 91,
+        "lcp": 2382.938,
+        "fcp": 1182.938,
+        "blocking": 118,
+        "cls": 0,
+        "speedIndex": 6495.501516000035,
+        "bytes": 672537,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 4310,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 3266.854
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 327.889
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 696.253
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 18.76
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-2-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"https://cafeserenity.neorizsolutions.com/images/responsive/hero-circle-vad…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 237354
+      },
+      {
+        "run": 2,
+        "date": "2026-12-17T09:54:40.063Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2202.5,
+        "score": 99,
+        "lcp": 1798.4675,
+        "fcp": 1273.4675,
+        "blocking": 39.5,
+        "cls": 0,
+        "speedIndex": 2452.4555980001196,
+        "bytes": 672076,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 1357,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 46.859
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 42.436
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 959.411
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 308.653
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-2-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"https://cafeserenity.neorizsolutions.com/images/responsive/hero-circle-vad…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 237365
+      },
+      {
+        "run": 3,
+        "date": "2026-12-17T09:54:50.302Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2363,
+        "score": 100,
+        "lcp": 1519.7486,
+        "fcp": 994.7486,
+        "blocking": 61.999999999999886,
+        "cls": 0,
+        "speedIndex": 994.7486,
+        "bytes": 672230,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 352,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 103.36999999976157
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 27.04400000023842
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 76.241
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 145.452
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-2-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"https://cafeserenity.neorizsolutions.com/images/responsive/hero-circle-vad…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 237384
+      }
+    ],
+    "medians": {
+      "score": 99,
+      "lcp": 1798.4675,
+      "fcp": 1182.938,
+      "blocking": 61.999999999999886,
+      "cls": 0,
+      "speedIndex": 2452.4555980001196,
+      "bytes": 672230,
+      "benchmark": 2202.5,
+      "scripts": 237365
+    }
+  },
+  "current-baseline": {
+    "runs": [
+      {
+        "run": 1,
+        "date": "2026-12-17T09:55:05.337Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2488,
+        "score": 98,
+        "lcp": 2420.7423,
+        "fcp": 920.7422999999999,
+        "blocking": 57.5,
+        "cls": 0,
+        "speedIndex": 1230.0711239998664,
+        "bytes": 668027,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 612,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 47.421
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 34.079
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 23.935
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 507.046
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-2-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/288.…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 232778
+      },
+      {
+        "run": 2,
+        "date": "2026-12-17T09:55:13.049Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2454.5,
+        "score": 99,
+        "lcp": 2263.3495,
+        "fcp": 913.3495,
+        "blocking": 44.5,
+        "cls": 0,
+        "speedIndex": 913.3495,
+        "bytes": 668027,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 157,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 6.235
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 28.517
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 9.669
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 112.336
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/288.…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 232778
+      },
+      {
+        "run": 3,
+        "date": "2026-12-17T09:55:19.715Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2599,
+        "score": 98,
+        "lcp": 2412.4127,
+        "fcp": 912.4127000000001,
+        "blocking": 30,
+        "cls": 0,
+        "speedIndex": 912.4127000000001,
+        "bytes": 668027,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 183,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 7.64
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 15.815
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 11.667
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 147.718
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/288.…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 232778
+      }
+    ],
+    "medians": {
+      "score": 98,
+      "lcp": 2412.4127,
+      "fcp": 913.3495,
+      "blocking": 44.5,
+      "cls": 0,
+      "speedIndex": 913.3495,
+      "bytes": 668027,
+      "benchmark": 2488,
+      "scripts": 232778
+    }
+  },
+  "current-final": {
+    "runs": [
+      {
+        "run": 1,
+        "date": "2026-12-17T10:08:38.341Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2056.5,
+        "score": 96,
+        "lcp": 2410.4426999999996,
+        "fcp": 910.4427000000001,
+        "blocking": 149.5,
+        "cls": 0,
+        "speedIndex": 1348.6687979998876,
+        "bytes": 668098,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 647,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 5.129
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 66.415
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 15.121
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 560.028
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-2-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/288.…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 232277
+      },
+      {
+        "run": 2,
+        "date": "2026-12-17T10:08:46.069Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2547.5,
+        "score": 98,
+        "lcp": 2334.5922,
+        "fcp": 909.5922,
+        "blocking": 34.5,
+        "cls": 0,
+        "speedIndex": 909.5922,
+        "bytes": 668098,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 193,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 4.708
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 11.521
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 9.28
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 167.621
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/288.…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 232277
+      },
+      {
+        "run": 3,
+        "date": "2026-12-17T10:08:52.726Z",
+        "version": "13.8.0",
+        "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmark": 2594,
+        "score": 98,
+        "lcp": 2409.9368,
+        "fcp": 909.9368,
+        "blocking": 32.5,
+        "cls": 0,
+        "speedIndex": 909.9368,
+        "bytes": 668098,
+        "otherScores": {
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "observedLCP": 156,
+        "breakdown": [
+          {
+            "subpart": "timeToFirstByte",
+            "label": "Time to first byte",
+            "duration": 5.21
+          },
+          {
+            "subpart": "resourceLoadDelay",
+            "label": "Resource load delay",
+            "duration": 28.017
+          },
+          {
+            "subpart": "resourceLoadDuration",
+            "label": "Resource load duration",
+            "duration": 5.871
+          },
+          {
+            "subpart": "elementRenderDelay",
+            "label": "Element render delay",
+            "duration": 117.214
+          }
+        ],
+        "lcpElement": {
+          "type": "node",
+          "lhId": "page-0-IMG",
+          "path": "1,HTML,1,BODY,3,MAIN,0,DIV,0,SECTION,0,DIV,2,DIV,0,DIV,0,IMG",
+          "selector": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img",
+          "boundingRect": {
+            "top": 376,
+            "bottom": 582,
+            "left": 33,
+            "right": 238,
+            "width": 206,
+            "height": 206
+          },
+          "snippet": "<img alt=\"\" fetchpriority=\"high\" loading=\"eager\" width=\"1254\" height=\"1254\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" sizes=\"(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23…\" srcset=\"/images/responsive/hero-circle-vada-698f32a7a18d/160.webp 160w, /images/re…\" src=\"http://127.0.0.1:3000/images/responsive/hero-circle-vada-698f32a7a18d/288.…\">",
+          "nodeLabel": "div.CircleHero-module__DfdX4q__stage > div.CircleHero-module__DfdX4q__visual > div.CircleHero-module__DfdX4q__food > img"
+        },
+        "scripts": 232277
+      }
+    ],
+    "medians": {
+      "score": 98,
+      "lcp": 2409.9368,
+      "fcp": 909.9368,
+      "blocking": 34.5,
+      "cls": 0,
+      "speedIndex": 909.9368,
+      "bytes": 668098,
+      "benchmark": 2547.5,
+      "scripts": 232277
+    }
+  },
+  "appliedThrottle": {
+    "current-before": {
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 2196,
+          "ttfb": 152.29999999981374,
+          "loadDelay": 53.10000000009313,
+          "download": 1977.3000000000466,
+          "renderDelay": 13.300000000046566
+        },
+        {
+          "run": 2,
+          "lcp": 2168,
+          "ttfb": 151.69999999995343,
+          "loadDelay": 55.300000000046566,
+          "download": 1949.6999999999534,
+          "renderDelay": 11.300000000046566
+        },
+        {
+          "run": 3,
+          "lcp": 2176,
+          "ttfb": 151.4000000001397,
+          "loadDelay": 54.5999999998603,
+          "download": 1958.6000000000931,
+          "renderDelay": 11.399999999906868
+        }
+      ],
+      "medians": {
+        "ttfb": 151.69999999995343,
+        "loadDelay": 54.5999999998603,
+        "download": 1958.6000000000931,
+        "renderDelay": 11.399999999906868
+      }
+    },
+    "current-after": {
+      "runs": [
+        {
+          "run": 1,
+          "lcp": 2164,
+          "ttfb": 152.19999999995343,
+          "loadDelay": 54.699999999953434,
+          "download": 1941.6999999999534,
+          "renderDelay": 15.400000000139698
+        },
+        {
+          "run": 2,
+          "lcp": 2180,
+          "ttfb": 151.80000000004657,
+          "loadDelay": 68.39999999990687,
+          "download": 1939.5,
+          "renderDelay": 20.300000000046566
+        },
+        {
+          "run": 3,
+          "lcp": 2200,
+          "ttfb": 151.69999999995343,
+          "loadDelay": 63.5,
+          "download": 1965.1999999999534,
+          "renderDelay": 19.600000000093132
+        }
+      ],
+      "medians": {
+        "ttfb": 151.80000000004657,
+        "loadDelay": 63.5,
+        "download": 1941.6999999999534,
+        "renderDelay": 19.600000000093132
+      }
+    }
+  }
+}

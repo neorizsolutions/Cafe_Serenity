@@ -1,5 +1,7 @@
 # Café Serenity — local performance review
 
+[Latest follow-up: current live/local audits, footer loading fix and unresolved LCP target](MOBILE-FOLLOWUP.md). The measurements below are historical.
+
 [See the final readiness check and three new mobile audits](READINESS.md).
 
 [See the latest LCP follow-up and its three mobile audits](LCP.md). The review below records the first optimization round.

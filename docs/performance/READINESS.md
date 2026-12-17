@@ -1,5 +1,9 @@
 # Local readiness check — LCP remains unresolved
 
+[Latest Brotli/LCP follow-up and three new mobile audits](BROTLI-LCP.md). The target remains unresolved.
+
+[Latest follow-up: current live/local audits and footer loading fix](MOBILE-FOLLOWUP.md). The LCP release criterion remains unresolved; the measurements below are historical.
+
 **Not ready for release on the requested performance criterion.** This investigation did not find a safe fix that restores the original 1.53s mobile LCP baseline while retaining the current lossless image quality and design. No deployment, push or commit was performed.
 
 [Local production preview](http://127.0.0.1:3000/) · [Earlier measurements](REPORT.md) · [Previous LCP follow-up](LCP.md)

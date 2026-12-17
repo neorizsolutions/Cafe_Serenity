@@ -1,5 +1,7 @@
 # LCP follow-up — regression remains partially unresolved
 
+[Latest live/local measurements and verified footer loading correction](MOBILE-FOLLOWUP.md). The measurements below are historical.
+
 [See the final readiness check and three new mobile audits](READINESS.md).
 
 Everything remains local. No commit, push or deployment was performed.

@@ -1,0 +1,14 @@
+{
+  "stage": "Before the footer advance-loading fix",
+  "route": "/cafe-menu",
+  "viewport": { "width": 390, "height": 844, "deviceScaleFactor": 2 },
+  "throttle": { "latencyMs": 150, "downloadBytesPerSecond": 200000, "cpuSlowdown": 4 },
+  "scrollStepPx": 300,
+  "sampleWaitMs": 600,
+  "assertion": "Failed: visible image without decoded artwork or a preview",
+  "blankSamples": [
+    { "scrollY": 12600, "image": "Footer logo (currentSrc still empty)" },
+    { "scrollY": 12900, "image": "/images/responsive/cafe-serenity-shop-logo-7fcc54de4081/480.webp" }
+  ],
+  "notes": "Recorded from the failed assertion. The original native-lazy footer logo was outside the food advance observer. No food artwork was blank in this check."
+}

@@ -7,6 +7,8 @@
     "images:verify": "node --test scripts/responsive-images.test.mjs",
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/precompress-assets.mjs",
+    "prestart": "node scripts/precompress-assets.mjs",
     "start": "next start",
     "lint": "eslint"
   },
