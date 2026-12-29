@@ -106,7 +106,7 @@ export default function VisitUs() {
                         className="text-xs sm:text-[13px] text-foreground hover:text-brand-gold font-bold transition-colors block"
                         itemProp="telephone"
                       >
-                        +91 93882 62626
+                        {CONTACT_DETAILS.phone}
                       </a>
                     </div>
                   </div>

@@ -36,7 +36,7 @@ For below-hero work, preserve the hero artwork, copy, semantic H1, mobile sizing
 ## Menu, café details and artwork
 
 - Menu facts, prices and image paths come from `src/data/cafe-menu/items.ts`. Presentation collections come from `src/data/cafe-menu/collections.ts`. Biriyani costs ₹90 Half and ₹150 Full. Most snacks and sweets cost ₹12, with Egg Puffs at ₹15. Both biriyani portions use the same Full image.
-- Contact and navigation constants live in `src/constants/index.ts`. The café is near Civil Station, Echamuku, Kunnumpuram, Kakkanad, Kochi, Kerala 682030. Phone is 093882 62626. [WhatsApp](https://wa.me/919388262626)
+- Contact and navigation constants live in `src/constants/index.ts`. The café is near Civil Station, Echamuku, Kunnumpuram, Kakkanad, Kochi, Kerala 682030. Phone is +91 62383 73094. [WhatsApp](https://wa.me/916238373094)
 - The active dish artwork lives in `public/images/menu-hd/` with 23 active WebP images and an asset manifest in `ASSETS.json`. Show each snack or sweet as a single piece on a transparent background. Biriyani keeps its full charcoal plate and transparent surround. The generated artwork is illustrative. See the [menu artwork notes](docs/design-prototypes/menu-clarity-2026-11-05.md) and [review sheet](docs/design-prototypes/menu-clarity-review.jpg).
 - Use charcoal, brand gold `#F8C548`, warm cream and the existing green, tea brown and terracotta accents. Keep food prominent and copy concise.
 

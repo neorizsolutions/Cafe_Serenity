@@ -10,7 +10,7 @@ export const NAVIGATION_LINKS: NavigationItem[] = [
 ];
 
 export const SOCIAL_LINKS: SocialLinks = {
-  whatsapp: 'https://wa.me/919388262626',
+  whatsapp: 'https://wa.me/916238373094',
   instagram: 'https://instagram.com/cafeserenity.kochi',
   facebook: 'https://facebook.com/cafeserenity.kochi',
   youtube: 'https://youtube.com/@cafeserenity.kochi',
@@ -18,8 +18,8 @@ export const SOCIAL_LINKS: SocialLinks = {
 };
 
 export const CONTACT_DETAILS: ContactDetails = {
-  phone: '093882 62626',
-  whatsapp: 'https://wa.me/919388262626',
+  phone: '+91 62383 73094',
+  whatsapp: 'https://wa.me/916238373094',
   address: {
     street: 'Near Civil Station, Echamuku, Kunnumpuram',
     locality: 'Kakkanad',
