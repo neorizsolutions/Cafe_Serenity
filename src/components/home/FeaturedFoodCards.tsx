@@ -5,15 +5,16 @@ import Image from '@/components/common/AheadImage';
 import MotionFeatures from './MotionFeatures';
 import Link from 'next/link';
 import { easeOut, m as motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { featuredDishes } from '@/data/cafe-menu/collections';
 import { CAFE_ITEMS } from '@/data/cafe-menu/items';
 import styles from './FeaturedFoodCards.module.css';
 
 const CARDS = [
   {
     kind: 'biriyani',
-    title: 'Biriyani',
+    title: 'Biriyani for lunch',
     dish: 'Malabar Biriyani',
-    description: 'Eight regional biriyani varieties.',
+    description: 'Eight regional styles, from Kozhikode to Ambur. Ask which are on the counter today.',
     href: '/cafe-menu#category-biriyani',
     images: ['/images/menu-hd/malabar-biriyani.webp', '/images/motion-study/biriyani-side-raita.webp', '/images/motion-study/biriyani-side-pickle.webp'],
   },
@@ -21,17 +22,15 @@ const CARDS = [
     kind: 'savouries',
     title: 'Savouries',
     href: '/cafe-menu#collection-savouries',
-    dishIds: ['pazham-pori', 'parippu-vada', 'egg-puffs'],
+    dishIds: featuredDishes.savouries,
   },
   {
     kind: 'sweets',
     title: 'Sweets',
     href: '/cafe-menu#collection-sweets',
-    dishIds: ['ela-ada', 'kozhukatta', 'kesari'],
+    dishIds: featuredDishes.sweets,
   },
 ] as const;
-
-const biriyaniPortions = CAFE_ITEMS.find((item) => item.id === 'malabar-biriyani')?.portions;
 
 const placements = [
   { slot: 'main', x: 0, y: 36, angle: -9, start: 0.04 },
@@ -61,7 +60,7 @@ function DishLayer({
       data-slot={placement.slot}
       style={{ opacity, x, y, rotate, scale }}
     >
-      <Image src={src} alt="" fill sizes={placement.slot === 'main' ? '(max-width: 760px) 65vw, (max-width: 1280px) 37vw, 420px' : '120px'} />
+      <Image ahead={500} src={src} alt="" fill sizes={placement.slot === 'main' ? '(max-width: 760px) 65vw, (max-width: 1280px) 37vw, 420px' : '120px'} />
     </motion.div>
   );
 }
@@ -81,37 +80,23 @@ function FeaturedFoodCard({ card }: { card: (typeof CARDS)[number] }) {
       ) : null}
       <div className={styles.copy}>
         <h3 className={styles.heading}>{card.title}</h3>
-        {card.kind === 'biriyani' && (
-          <>
-            <p className={styles.description}>{card.description}</p>
-            {biriyaniPortions && (
-              <dl className={styles.portions}>
-                <div><dt>Half</dt><dd>₹{biriyaniPortions.half}</dd></div>
-                <div><dt>Full</dt><dd>₹{biriyaniPortions.full}</dd></div>
-              </dl>
-            )}
-          </>
-        )}
-        {card.kind !== 'biriyani' && (
+        {card.kind === 'biriyani' ? (
+          <p className={styles.description}>{card.description}</p>
+        ) : (
           <ul className={styles.menuList}>
             {card.dishIds.map((id) => {
               const dish = CAFE_ITEMS.find((item) => item.id === id);
               return dish && (
                 <li key={id}>
-                  <span className={styles.dishName}>
-                    {dish.imageSrc && (
-                      <Image src={dish.imageSrc} alt="" width={52} height={44} className={styles.dishImage} />
-                    )}
-                    {dish.name}
-                  </span>
-                  <span>₹{dish.price}</span>
+                  <Image ahead={500} src={`/images/menu-hd/${id}.webp`} alt="" width={52} height={44} className={styles.dishImage} />
+                  {dish.name}
                 </li>
               );
             })}
           </ul>
         )}
         <span className={styles.link}>
-          View {card.title.toLowerCase()} <span className={styles.linkIcon} aria-hidden="true">↗</span>
+          View {card.kind} <span className={styles.linkIcon} aria-hidden="true">↗</span>
         </span>
       </div>
     </Link>

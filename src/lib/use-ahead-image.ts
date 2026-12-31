@@ -2,29 +2,34 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// Share one advance observer across food artwork and the footer wordmark.
-let observer: IntersectionObserver | undefined;
+// Share one observer per distance so homepage content does not race the hero.
+const observers = new Map<number, IntersectionObserver>();
 const waiting = new WeakMap<Element, () => void>();
 
-export default function useAheadImage(immediate: boolean) {
+export default function useAheadImage(immediate: boolean, distance = 2000) {
   const image = useRef<HTMLImageElement>(null);
   const [near, setNear] = useState(false);
 
   useEffect(() => {
     const target = image.current;
-    if (!target || immediate || !('IntersectionObserver' in window)) return;
-    observer ??= new IntersectionObserver(entries => {
+    if (!target || immediate) return;
+    if (!('IntersectionObserver' in window)) {
+      const frame = requestAnimationFrame(() => setNear(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer: IntersectionObserver = observers.get(distance) ?? new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         waiting.get(entry.target)?.();
         waiting.delete(entry.target);
         observer?.unobserve(entry.target);
       }
-    }, { rootMargin: '2000px 0px' });
+    }, { rootMargin: distance + 'px 0px' });
+    observers.set(distance, observer);
     waiting.set(target, () => setNear(true));
     observer.observe(target);
     return () => { waiting.delete(target); observer?.unobserve(target); };
-  }, [immediate]);
+  }, [immediate, distance]);
 
   return { image, ready: immediate || near };
 }

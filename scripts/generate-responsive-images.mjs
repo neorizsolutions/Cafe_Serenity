@@ -5,8 +5,14 @@ import sharp from 'sharp';
 
 // Keep every source untouched. Versioned output can be cached immutably.
 const root = path.resolve(import.meta.dirname, '..');
-const sources = ['/images/cafe-serenity-shop-logo.png'];
-for (const directory of ['/images/motion-study', '/images/menu-hd', '/images/cutouts/breakfast-assembly']) {
+// The food hero has its own delivery pipeline. Only the two accompaniments
+// are also rendered with the homepage's lossless loader.
+const sources = [
+  '/images/cafe-serenity-shop-logo.png',
+  '/images/motion-study/biriyani-side-raita.webp',
+  '/images/motion-study/biriyani-side-pickle.webp',
+];
+for (const directory of ['/images/menu-hd', '/images/cutouts/breakfast-assembly']) {
   const names = await readdir(path.join(root, 'public', directory));
   sources.push(...names.filter(name => name.endsWith('.webp') &&
     (!directory.endsWith('breakfast-assembly') || name.startsWith('generated-')))
@@ -22,7 +28,9 @@ for (const source of sources.sort()) {
   const sourceSha256 = createHash('sha256').update(input).digest('hex');
   const hash = createHash('sha256').update(input).update('lossless-responsive-v1').digest('hex').slice(0, 12);
   const directory = `/images/responsive/${path.basename(source, path.extname(source))}-${hash}`;
-  const widths = [...new Set([96, 160, 240, 256, 288, 320, 384, 480, 560, 640, 750, 960, width].filter(size => size <= width))].sort((a, b) => a - b);
+  // FeaturedFoodCards renders each 52px snack with 1x and 2x candidates.
+  const smallDish = source.startsWith('/images/menu-hd/') && !source.endsWith('/malabar-biriyani.webp');
+  const widths = smallDish ? [96, 160] : [...new Set([96, 160, 240, 256, 288, 320, 384, 480, 560, 640, 750, 960, width].filter(size => size <= width))];
   await mkdir(path.join(root, 'public', directory), { recursive: true });
   for (const size of widths) {
     const destination = path.join(root, 'public', directory, `${size}.webp`);
@@ -49,3 +57,16 @@ const delivery = Object.fromEntries(Object.entries(manifest).map(([source, asset
 }]));
 await writeFile(path.join(root, 'src/lib/responsive-image-delivery.json'), JSON.stringify(delivery) + '\n');
 console.log(`Generated ${count} lossless WebP variants (${(bytes / 1024 / 1024).toFixed(1)} MiB) from ${sources.length} unchanged originals.`);
+
+// Menu photos are already encoded for the large viewer. Keep the list light,
+// even on high-density phones, without recompressing the transparent artwork.
+const menu = path.join(root, 'public/images/menu-photos');
+const photos = (await readdir(menu)).filter(name => name.endsWith('.webp'));
+await mkdir(path.join(menu, 'thumbs'), { recursive: true });
+for (const photo of photos) {
+  await sharp(path.join(menu, photo))
+    .resize({ width: 320, withoutEnlargement: true })
+    .webp({ quality: 83, effort: 5 })
+    .toFile(path.join(menu, 'thumbs', photo));
+}
+console.log(`Generated ${photos.length} menu photo thumbnails.`);

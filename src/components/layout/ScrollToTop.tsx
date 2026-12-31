@@ -18,7 +18,7 @@ export default function ScrollToTop() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(() => { frame = 0; toggleVisibility(); });
     };
-    const observer = hero ? new IntersectionObserver(([entry]) => {
+    const observer = hero && 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) => {
       heroVisible = entry.isIntersecting;
       schedule();
     }) : undefined;
@@ -37,18 +37,18 @@ export default function ScrollToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
   };
 
-  if (!isVisible) return null;
+  if (!isVisible || pathname === '/cafe-menu') return null;
 
   return (
     <button
       onClick={scrollToTop}
       aria-label="Scroll to top of the page"
       suppressHydrationWarning
-      className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-50 flex h-11 w-11 items-center justify-center rounded-full bg-background border border-border text-foreground hover:bg-secondary transition-all shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 motion-reduce:transition-none"
+      className="site-scroll-top fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-[calc(1.5rem+env(safe-area-inset-right))] z-50 flex h-11 w-11 items-center justify-center rounded-full bg-background border border-border text-foreground hover:bg-secondary transition-all shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 motion-reduce:transition-none"
     >
       <svg className="h-5 w-5 stroke-current" fill="none" strokeWidth="2.5" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />

@@ -1,0 +1,146 @@
+{
+  "/images/motion-study/hero-circle-vada.webp": [
+    {
+      "width": 256,
+      "url": "/images/hero-delivery/hero-circle-vada-256-5a0a16874b2b.webp"
+    },
+    {
+      "width": 320,
+      "url": "/images/hero-delivery/hero-circle-vada-320-1320947bc2bf.webp"
+    },
+    {
+      "width": 480,
+      "url": "/images/hero-delivery/hero-circle-vada-480-45fbfe84579e.webp"
+    },
+    {
+      "width": 640,
+      "url": "/images/hero-delivery/hero-circle-vada-640-d425854a4e8a.webp"
+    }
+  ],
+  "/images/motion-study/hero-chaaya-empty.webp": [
+    {
+      "width": 320,
+      "url": "/images/hero-delivery/hero-chaaya-empty-320-626c3eb30b8b.webp"
+    },
+    {
+      "width": 560,
+      "url": "/images/hero-delivery/hero-chaaya-empty-560-9740c548ddfc.webp"
+    },
+    {
+      "width": 750,
+      "url": "/images/hero-delivery/hero-chaaya-empty-750-1238a291f525.webp"
+    },
+    {
+      "width": 960,
+      "url": "/images/hero-delivery/hero-chaaya-empty-960-e2a1f3d619c1.webp"
+    }
+  ],
+  "/images/motion-study/hero-sculpted-chaaya.webp": [
+    {
+      "width": 320,
+      "url": "/images/hero-delivery/hero-sculpted-chaaya-320-39f071e7dac3.webp"
+    },
+    {
+      "width": 560,
+      "url": "/images/hero-delivery/hero-sculpted-chaaya-560-41babc0e7523.webp"
+    },
+    {
+      "width": 750,
+      "url": "/images/hero-delivery/hero-sculpted-chaaya-750-bf97f3e8a00f.webp"
+    },
+    {
+      "width": 960,
+      "url": "/images/hero-delivery/hero-sculpted-chaaya-960-6421c5635c52.webp"
+    }
+  ],
+  "/images/motion-study/biriyani-layer-bowl.webp": [
+    {
+      "width": 384,
+      "url": "/images/hero-delivery/biriyani-layer-bowl-384-2208092ba321.webp"
+    },
+    {
+      "width": 640,
+      "url": "/images/hero-delivery/biriyani-layer-bowl-640-247c127293f3.webp"
+    },
+    {
+      "width": 750,
+      "url": "/images/hero-delivery/biriyani-layer-bowl-750-1266a026e680.webp"
+    },
+    {
+      "width": 1080,
+      "url": "/images/hero-delivery/biriyani-layer-bowl-1080-2e3b10eed569.webp"
+    }
+  ],
+  "/images/motion-study/biriyani-layer-masala-rice.webp": [
+    {
+      "width": 320,
+      "url": "/images/hero-delivery/biriyani-layer-masala-rice-320-2a5a2e37fb4d.webp"
+    },
+    {
+      "width": 560,
+      "url": "/images/hero-delivery/biriyani-layer-masala-rice-560-079c8bea93ed.webp"
+    },
+    {
+      "width": 750,
+      "url": "/images/hero-delivery/biriyani-layer-masala-rice-750-e11cb4ba28b5.webp"
+    },
+    {
+      "width": 960,
+      "url": "/images/hero-delivery/biriyani-layer-masala-rice-960-26abd7d27205.webp"
+    }
+  ],
+  "/images/motion-study/biriyani-layer-dum-chicken.webp": [
+    {
+      "width": 160,
+      "url": "/images/hero-delivery/biriyani-layer-dum-chicken-160-61b357d15e48.webp"
+    },
+    {
+      "width": 256,
+      "url": "/images/hero-delivery/biriyani-layer-dum-chicken-256-a3d4c17e693e.webp"
+    },
+    {
+      "width": 384,
+      "url": "/images/hero-delivery/biriyani-layer-dum-chicken-384-e159d3aed15d.webp"
+    },
+    {
+      "width": 560,
+      "url": "/images/hero-delivery/biriyani-layer-dum-chicken-560-d45b3d3035ef.webp"
+    }
+  ],
+  "/images/motion-study/biriyani-side-pickle.webp": [
+    {
+      "width": 120,
+      "url": "/images/hero-delivery/biriyani-side-pickle-120-658ae222b222.webp"
+    },
+    {
+      "width": 192,
+      "url": "/images/hero-delivery/biriyani-side-pickle-192-e1850d9bdd46.webp"
+    },
+    {
+      "width": 288,
+      "url": "/images/hero-delivery/biriyani-side-pickle-288-0d184b7eb0cf.webp"
+    },
+    {
+      "width": 384,
+      "url": "/images/hero-delivery/biriyani-side-pickle-384-6cd449142609.webp"
+    }
+  ],
+  "/images/motion-study/biriyani-side-raita.webp": [
+    {
+      "width": 120,
+      "url": "/images/hero-delivery/biriyani-side-raita-120-8327322e4bc0.webp"
+    },
+    {
+      "width": 192,
+      "url": "/images/hero-delivery/biriyani-side-raita-192-6748f6ac5485.webp"
+    },
+    {
+      "width": 288,
+      "url": "/images/hero-delivery/biriyani-side-raita-288-d4cb73ea99f8.webp"
+    },
+    {
+      "width": 384,
+      "url": "/images/hero-delivery/biriyani-side-raita-384-681211f41c08.webp"
+    }
+  ]
+}

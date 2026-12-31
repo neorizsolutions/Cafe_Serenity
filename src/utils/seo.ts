@@ -1,25 +1,21 @@
 import { Metadata } from 'next';
-import { SEO_DEFAULTS, BUSINESS_NAME } from '../constants';
+import { SEO_DEFAULTS, BUSINESS_NAME, CONTACT_DETAILS, HOURS, REVIEWS } from '../constants';
 
 interface MetadataProps {
   title?: string;
   description?: string;
   path?: string;
-  image?: string;
-  noIndex?: boolean;
 }
 
 export function constructMetadata({
   title,
   description,
   path = '',
-  image,
-  noIndex = false,
 }: MetadataProps = {}): Metadata {
   const metaTitle = title ? `${title} | ${BUSINESS_NAME}` : SEO_DEFAULTS.title;
   const metaDescription = description || SEO_DEFAULTS.description;
   const canonicalUrl = `${SEO_DEFAULTS.baseUrl}${path}`;
-  const ogImage = image || SEO_DEFAULTS.ogImage;
+  const ogImage = path ? '/share' + path : SEO_DEFAULTS.ogImage;
 
   return {
     metadataBase: new URL(SEO_DEFAULTS.baseUrl),
@@ -36,6 +32,9 @@ export function constructMetadata({
       images: [
         {
           url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: metaTitle,
         },
       ],
       type: 'website',
@@ -46,24 +45,37 @@ export function constructMetadata({
       description: metaDescription,
       images: [ogImage],
     },
-    robots: noIndex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+    robots: { index: true, follow: true },
   };
 }
 
 // JSON-LD Structured Data Schema Exporters
 
-export function getBreadcrumbSchema(items: { name: string; path: string }[]) {
+export function getCafeSchema() {
+  const { address, geo, phone } = CONTACT_DETAILS;
   return {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': items.map((item, index) => ({
-      '@type': 'ListItem',
-      'position': index + 1,
-      'name': item.name,
-      'item': `${SEO_DEFAULTS.baseUrl}${item.path}`,
-    })),
+    '@type': 'CafeOrCoffeeShop',
+    '@id': SEO_DEFAULTS.baseUrl + '/#cafe',
+    name: BUSINESS_NAME,
+    url: SEO_DEFAULTS.baseUrl,
+    menu: SEO_DEFAULTS.baseUrl + '/cafe-menu',
+    hasMap: REVIEWS,
+    image: SEO_DEFAULTS.baseUrl + SEO_DEFAULTS.ogImage,
+    telephone: phone,
+    email: CONTACT_DETAILS.email,
+    servesCuisine: ['Kerala', 'South Indian'],
+    address: {
+      '@type': 'PostalAddress', streetAddress: address.street,
+      addressLocality: address.locality + ', ' + address.city, addressRegion: address.state,
+      postalCode: address.zipCode, addressCountry: 'IN',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lng },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: HOURS.opens, closes: HOURS.closes,
+    },
   };
 }
 
@@ -81,4 +93,3 @@ export function getFAQSchema(faqs: { question: string; answer: string }[]) {
     })),
   };
 }
-

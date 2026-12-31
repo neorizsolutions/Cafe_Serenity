@@ -1,69 +1,11 @@
-/* Stationary lighting: a single gentle pulse on hover, with no rotation or tracking. */
-.serenity-glow { position: relative; isolation: isolate; border-radius: 1rem; }
-.serenity-glow::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; background: linear-gradient(115deg, #F8C5480A, #FFFFFF55 48%, #F8C54810); box-shadow: inset 0 0 0 1px #B89A6270, 0 0 24px #F8C54816; }
-.serenity-glow:focus-within::after { opacity: .45; }
-.serenity-glow .menu-product:hover { transform: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .serenity-glow:hover::after { animation: serenity-hover-blink 1.6s ease-in-out 1; } }
-@keyframes serenity-hover-blink { 0% { opacity: 0; } 40% { opacity: .8; } 72% { opacity: .35; } 100% { opacity: 0; } }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { .serenity-glow:hover::after { opacity: .4; } }
-.menu-collection-section { background-image: radial-gradient(ellipse at 100% 0%, #C9B78D0c, transparent 55%); }
-.contact-intro h1, .contact-intro h2 { font-size: clamp(2.3rem, 4.5vw, 4.5rem); line-height: 1.08; font-weight: 800; letter-spacing: -.045em; }
-.contact-intro h1 span, .contact-intro h2 span { color: inherit; }
-.serenity-text-link { display: inline-flex; justify-content: space-between; align-items: center; gap: 2.5rem; padding: .75rem 0; border-bottom: 1px solid #85671F6B; color: #705619; font-weight: 650; min-height: 48px; margin-top: 1.2rem; }
-.serenity-text-link:hover { color: #88631A; border-color: #88631A; }
-.serenity-contact { padding: clamp(3rem, 6vw, 6rem) 0; background: #151713; border: none; }
-.contact-intro { display: grid; gap: 1.5rem; align-items: end; margin-bottom: 2.5rem; }
-.contact-intro p { font-size: 1rem; line-height: 1.9; color: #625D54; max-width: 26rem; }
-.contact-actions { display: grid; gap: 1rem; }
-.contact-action { display: flex; height: 100%; flex-direction: column; padding: 1.6rem; border: 1px solid #85671F2B; border-radius: 1rem; background: #F7F4EE66; }
-.contact-action h3 { margin-top: 1.4rem; font-size: 1.125rem; font-weight: 700; }
-.contact-action p { color: #625D54; font-size: .875rem; line-height: 1.7; margin: .5rem 0 1.4rem; }
-.contact-action-label { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; color: #705619; font-size: .875rem; font-weight: 650; }
-.contact-location { display: grid; margin-top: 2rem; overflow: hidden; border: 1px solid #85671F30; border-radius: 1.5rem; }
-.location-art { position: relative; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; background: #F4E7C4; overflow: hidden; color: #705619; font-size: .875rem; font-weight: 650; }
-.location-art::before, .location-art::after, .location-art-ring { content: ''; position: absolute; width: 220px; height: 270px; border: 1px solid #85671F35; border-radius: 50%; }
-.location-art::after { width: 390px; height: 390px; }
-.location-art-ring { width: 150px; height: 150px; }
-.location-art svg { width: 55px; height: 55px; position: relative; }
-.location-art span { position: relative; padding: .4rem .8rem; border-radius: 99px; background: #F4E7C4; }
-.location-copy { padding: clamp(1.5rem, 4vw, 3rem); }
-.location-copy h3 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.2; }
-.location-copy address { font-style: normal; margin-top: 1rem; line-height: 1.8; font-size: .875rem; color: #625D54; max-width: 30rem; }
-.location-copy p { margin-top: .8rem; color: #625D54; font-size: .8rem; line-height: 1.7; }
-.serenity-footer { position: relative; background: #151713; color: #F7F4EE; padding: 3.5rem 0 1.5rem; border: none; }
-.footer-invitation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid #F7F4EE25; }
-.footer-invitation h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.15; }
-.footer-invitation h2 span { color: inherit; }
-.serenity-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 2.5rem; padding: .8rem 1.6rem; border-radius: 999px; font-size: .875rem; font-weight: 650; }
-.footer-menu-button { background: #F4E7C4; color: #29261D; }
-.footer-menu-button:hover { background: #FFFFFF; }
-.footer-columns { display: grid; gap: 2.5rem; padding: 3rem 0; }
 .footer-logo { display: inline-flex; border-radius: .75rem; max-width: 100%; }
-.footer-columns h3 { font-size: .875rem; font-weight: 650; margin-bottom: 1.2rem; color: #EED9A4; }
-.footer-columns nav a { display: flex; justify-content: space-between; max-width: 170px; min-height: 40px; align-items: center; font-size: .875rem; color: #D6D3D1; }
-.footer-columns nav a span { color: #D5B96E; }
-.footer-phone { display: block; width: fit-content; margin-top: 1rem; font-size: 1.2rem; font-weight: 650; }
-.footer-directions { display: inline-flex; align-items: center; gap: 2rem; min-height: 44px; margin-top: .3rem; font-size: .875rem; color: #EED9A4; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid #F7F4EE25; padding-top: 1.5rem; color: #C9C3B6; font-size: .75rem; line-height: 1.8; }
-.serenity-footer a:hover { color: white; }
-.serenity-footer .footer-menu-button:hover { color: #29261D; }
-.serenity-footer a:focus-visible, .contact-action:focus-visible, .serenity-text-link:focus-visible { outline: 2px solid #B68A2E; outline-offset: 5px; border-radius: 5px; }
-@media(min-width:768px) { .contact-actions { grid-template-columns: repeat(3, minmax(0,1fr)); } .contact-intro { grid-template-columns: 1.2fr 1fr; gap: 4rem; } .contact-location { grid-template-columns: .85fr 1.15fr; } .footer-columns { grid-template-columns: 1.3fr .8fr 1fr; gap: 3rem; } }
-@media(prefers-reduced-motion:no-preference) { .serenity-glow::after { transition: opacity .25s; } .serenity-text-link, .footer-menu-button { transition: color .2s, background .2s, border-color .2s; } }
-@media(prefers-reduced-motion:reduce) { .serenity-glow::after { background: none; transition: none; } }
-
-/* Transparent shop logo, aligned to the same content edge as navigation/footer. */
 .brand-lockup { display: inline-flex; align-items: center; justify-content: flex-start; width: 190px; max-width: 100%; padding: 0; background: transparent; }
 .brand-logo-image { display: block; width: 190px; height: 40px; object-fit: cover; object-position: center; }
 .footer-logo .brand-lockup { width: 270px; padding: 0; }
 .footer-logo .brand-logo-image { width: 220px; height: 46px; }
 .footer-logo { background: transparent; padding: 0; border-radius: 0; }
-.footer-columns { align-items: start; }
-.footer-columns > * { min-width: 0; }
 @media(max-width:639px) { header .brand-lockup { width: 170px; } header .brand-logo-image { width: 170px; height: 36px; } .footer-logo .brand-lockup { width: 210px; } .footer-logo .brand-logo-image { width: 210px; height: 52px; } }
 @media(max-width:360px) { header .brand-lockup { width: 160px; } header .brand-logo-image { width: 160px; height: 34px; } }
-
-/* A useful, restaurant-specific destination for missing pages. */
 .cafe-not-found { background: #F7F4EE; padding: clamp(2.5rem, 6vw, 5rem) 0; }
 .not-found-layout { display: grid; align-items: center; gap: 2rem; min-height: 480px; }
 .not-found-status { color: #705619; font-size: .8rem; font-weight: 650; margin-bottom: 1.4rem; }
@@ -81,4 +23,3 @@
 .not-found-food { position: relative; width: 100%; aspect-ratio: 1.42; }
 @media(min-width:768px) { .not-found-layout { grid-template-columns: 1fr 1fr; gap: 3rem; } }
 @media(max-width:767px) { .not-found-art { max-width: 480px; width: 100%; margin-inline: auto; } }
-

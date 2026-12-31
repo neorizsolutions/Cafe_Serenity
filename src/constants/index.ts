@@ -1,4 +1,4 @@
-import { NavigationItem, ContactDetails, SocialLinks } from '../types';
+import type { NavigationItem, ContactDetails } from '../types';
 
 export const BUSINESS_NAME = 'Café Serenity';
 
@@ -6,19 +6,13 @@ export const NAVIGATION_LINKS: NavigationItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Our Menu', href: '/cafe-menu' },
   { label: 'About', href: '/about' },
+  { label: 'Food Guide', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 
-export const SOCIAL_LINKS: SocialLinks = {
-  whatsapp: 'https://wa.me/916238373094',
-  instagram: 'https://instagram.com/cafeserenity.kochi',
-  facebook: 'https://facebook.com/cafeserenity.kochi',
-  youtube: 'https://youtube.com/@cafeserenity.kochi',
-  linkedin: 'https://linkedin.com/company/cafeserenity',
-};
-
 export const CONTACT_DETAILS: ContactDetails = {
   phone: '+91 62383 73094',
+  email: 'cafeserenity.in@gmail.com',
   whatsapp: 'https://wa.me/916238373094',
   address: {
     street: 'Near Civil Station, Echamuku, Kunnumpuram',
@@ -28,66 +22,24 @@ export const CONTACT_DETAILS: ContactDetails = {
     zipCode: '682030',
   },
   geo: {
-    lat: 10.0125,
-    lng: 76.3485,
+    lat: 10.0167034,
+    lng: 76.3452048,
   },
-  fssaiNumber: '',
 };
+
+export const HOURS = { opens: '05:00', closes: '15:00', label: '5 am – 3 pm daily' } as const;
+const { street, locality, city, state, zipCode } = CONTACT_DETAILS.address;
+export const FULL_ADDRESS = [street, locality, city, state + ' ' + zipCode].join(', ');
+export const PHONE_LINK = 'tel:' + CONTACT_DETAILS.phone.replace(/\s/g, '');
+export const EMAIL_LINK = 'mailto:' + CONTACT_DETAILS.email;
+export const DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(BUSINESS_NAME + ', ' + FULL_ADDRESS);
+export const REVIEWS = 'https://www.google.com/maps/place/Caf%C3%A9+Serenity/@10.0167034,76.3452048,816m/data=!3m1!1e3!4m8!3m7!1s0x3b080d00077964b7:0x6a65ca321f1c1ad7!8m2!3d10.0167034!4d76.3452048!9m1!1b1!16s%2Fg%2F11ms3_yxt6';
+export const askCafe = (message: string) => CONTACT_DETAILS.whatsapp + '?text=' + encodeURIComponent(message);
 
 export const SEO_DEFAULTS = {
-  title: 'Café Serenity | Biriyani & Everyday Snacks',
-  description: 'Explore eight Biriyani varieties at Café Serenity: Half ₹90, Full ₹150. Regular Snacks ₹12 each and Egg Puffs ₹15 each.',
-  baseUrl: 'https://cafeserenity.neorizsolutions.com',
+  title: 'Café Serenity | Kerala Breakfast & Biriyani in Kakkanad, Kochi',
+  description: 'Find idli, vada, chaaya and regional biriyani near Civil Station, Kakkanad. Open 5 am to 3 pm daily. Browse our menu and get directions.',
+  baseUrl: 'https://www.cafeserenity.in',
   siteName: 'Café Serenity',
-  ogImage: '/images/biriyani.webp',
-  twitterCard: 'summary_large_image',
-  robots: 'index, follow',
+  ogImage: '/share/home',
 };
-
-// Previous implementation preserved for reference and possible reactivation.
-// import { NavigationItem, ContactDetails, SocialLinks } from '../types';
-// 
-// export const BUSINESS_NAME = 'Café Serenity';
-// 
-// export const NAVIGATION_LINKS: NavigationItem[] = [
-//   { label: 'Home', href: '/' },
-//   { label: 'Healthy Choices', href: '/healthy-choices' },
-//   { label: 'Café Menu', href: '/cafe-menu' },
-//   { label: 'About', href: '/about' },
-//   { label: 'Contact', href: '/contact' },
-// ];
-// 
-// export const SOCIAL_LINKS: SocialLinks = {
-//   whatsapp: 'https://wa.me/919388262626',
-//   instagram: 'https://instagram.com/cafeserenity.kochi',
-//   facebook: 'https://facebook.com/cafeserenity.kochi',
-//   youtube: 'https://youtube.com/@cafeserenity.kochi',
-//   linkedin: 'https://linkedin.com/company/cafeserenity',
-// };
-// 
-// export const CONTACT_DETAILS: ContactDetails = {
-//   phone: '093882 62626',
-//   whatsapp: 'https://wa.me/919388262626',
-//   address: {
-//     street: 'Near Civil Station, Echamuku, Kunnumpuram',
-//     locality: 'Kakkanad',
-//     city: 'Kochi',
-//     state: 'Kerala',
-//     zipCode: '682030',
-//   },
-//   geo: {
-//     lat: 10.0125,
-//     lng: 76.3485,
-//   },
-//   fssaiNumber: '21324005000123',
-// };
-// 
-// export const SEO_DEFAULTS = {
-//   title: 'Café Serenity | Healthy Choices & Everyday Café Favourites Kakkanad',
-//   description: 'Enjoy a calm food spot in Kakkanad, Kochi serving portion-controlled healthy choices and affordable morning café breakfast favourites. Fresh idli, vada, tea, coffee & diet plans.',
-//   baseUrl: 'https://cafeserenity.com',
-//   siteName: 'Café Serenity',
-//   ogImage: '/images/slide_cafe_breakfast.png',
-//   twitterCard: 'summary_large_image',
-//   robots: 'index, follow',
-// };

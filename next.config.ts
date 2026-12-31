@@ -17,22 +17,16 @@ const nextConfig: NextConfig = {
   images: {
     imageSizes: [16, 32, 48, 64, 96, 128, 160, 240, 256, 288, 320, 384, 480, 560],
     qualities: [75, 90],
-    localPatterns: [
-      { pathname: '/**', search: '' },
-      { pathname: '/images/menu-hd/**', search: '?v=single-piece' },
-    ],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
+    localPatterns: [{ pathname: '/**', search: '' }],
   },
   async headers() {
-    return [{
-      source: '/images/responsive/:path*',
+    return [...['/images/responsive/:path*', '/images/hero-delivery/:path*'].map(source => ({
+      source,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-    }, ...(serveBrotli ? (['js', 'css'] as const).map(extension => ({
+    })), ...['/images/menu-photos/:path*', '/images/story/:path*'].map(source => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, must-revalidate' }],
+    })), ...(serveBrotli ? (['js', 'css'] as const).map(extension => ({
       source: `/_next/static/:path*.${extension}`,
       has: acceptsBrotli,
       headers: [

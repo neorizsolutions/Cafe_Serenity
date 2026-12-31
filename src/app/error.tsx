@@ -1,10 +1,6 @@
 'use client';
 
 import { useEffect } from 'react';
-import Container from '@/components/common/Container';
-import Section from '@/components/common/Section';
-import Typography from '@/components/common/Typography';
-
 import Link from 'next/link';
 
 export default function Error({
@@ -15,17 +11,16 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    // Log the error to an analytics reporting service
     console.error(error);
   }, [error]);
 
   return (
-    <Section bg="muted" className="min-h-screen flex items-center justify-center">
-      <Container className="max-w-md text-center space-y-6">
-        <Typography variant="h2">Something Went Wrong</Typography>
-        <Typography variant="body-regular">
+    <section className="py-16 md:py-24 lg:py-32 bg-secondary/35 border-y border-border min-h-screen flex items-center justify-center">
+      <div className="mx-auto w-full px-6 lg:px-8 max-w-md text-center space-y-6">
+        <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl leading-tight">Something Went Wrong</h2>
+        <p className="text-sm leading-relaxed text-muted-foreground">
           An unexpected error occurred during execution. Please try reloading or reporting this to the system support desk.
-        </Typography>
+        </p>
         <div className="pt-2 flex justify-center gap-4">
           <button
             onClick={() => reset()}
@@ -41,7 +36,7 @@ export default function Error({
             Go Back Home
           </Link>
         </div>
-      </Container>
-    </Section>
+      </div>
+    </section>
   );
 }

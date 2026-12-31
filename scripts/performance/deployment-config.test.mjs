@@ -21,3 +21,14 @@ test('self-hosted production keeps conditional Brotli delivery', () => {
   assert.equal(config.rewrites.beforeFiles.length, 1);
   assert.ok(config.headers.some(route => route.headers.some(header => header.key === 'Content-Encoding' && header.value === 'br')));
 });
+
+test('replaceable photos and storefront files have a bounded cache lifetime', () => {
+  for (const VERCEL of ['', '1']) {
+    const { headers } = configFor({ NODE_ENV: 'production', VERCEL });
+    for (const folder of ['menu-photos', 'story']) {
+      const route = headers.find(rule => rule.source === '/images/' + folder + '/:path*');
+      const policy = route?.headers.find(field => field.key === 'Cache-Control');
+      assert.equal(policy?.value, 'public, max-age=3600, must-revalidate');
+    }
+  }
+});

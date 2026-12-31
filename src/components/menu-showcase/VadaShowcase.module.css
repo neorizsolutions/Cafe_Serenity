@@ -227,13 +227,6 @@
   padding: 1.4rem 0.4rem 0.4rem;
 }
 
-.headerRow {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
 .titleArea {
   display: flex;
   flex-direction: column;
@@ -263,35 +256,6 @@
   color: var(--primary, #F8C548);
   margin: 0;
   opacity: 0.9;
-}
-
-/* Price Pill Display */
-.priceBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex-shrink: 0;
-  padding: 0.4rem 0.9rem;
-  background: rgba(248, 197, 72, 0.08);
-  border: 1px solid rgba(248, 197, 72, 0.28);
-  border-radius: 1rem;
-}
-
-.price {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.95rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--primary, #F8C548);
-  letter-spacing: -0.04em;
-  text-shadow: 0 0 16px rgba(248, 197, 72, 0.28);
-}
-
-.unit {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: rgba(255, 249, 238, 0.55);
-  margin-top: 0.15rem;
 }
 
 .description {
@@ -377,18 +341,8 @@
     border-radius: 1.15rem;
     aspect-ratio: 16 / 12;
   }
-  .headerRow {
-    flex-direction: row;
-    align-items: center;
-  }
   .title {
     font-size: 1.65rem;
-  }
-  .price {
-    font-size: 1.7rem;
-  }
-  .priceBlock {
-    padding: 0.35rem 0.75rem;
   }
   .description {
     font-size: 0.86rem;

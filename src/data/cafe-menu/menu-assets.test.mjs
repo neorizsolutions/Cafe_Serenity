@@ -1,51 +1,63 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import ts from 'typescript';
 import sharp from 'sharp';
-import { getMenuCollection } from './collections.ts';
+import { featuredDishes, getMenuCollection } from './collections.ts';
 
-// Load the real menu data without a bundler or the app's TypeScript path aliases.
-const source = await readFile(new URL('./items.ts', import.meta.url), 'utf8');
-const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext } });
-const { CAFE_ITEMS } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+import { CAFE_ITEMS, CHAAYA, menuPhoto } from './items.ts';
 
-test('all 23 dishes have detailed transparent imagery; portions and prices are preserved', async () => {
+test('every dish and chaaya has a distinct square menu preview and matching thumbnail', async () => {
+  const hashes = new Set();
+  for (const { id } of [...CAFE_ITEMS, CHAAYA]) {
+    const { preview, thumbnail } = menuPhoto(id);
+    const source = await readFile(new URL(`../../../public${preview}`, import.meta.url));
+    const small = await readFile(new URL(`../../../public${thumbnail}`, import.meta.url));
+    const metadata = await sharp(source).metadata();
+    assert.equal(metadata.format, 'webp', id);
+    assert.equal(metadata.width, metadata.height, id);
+    assert.ok(metadata.width >= 1000 && !metadata.hasAlpha, id);
+    const expected = await sharp(source).resize(320).webp({ quality: 83, effort: 5 }).toBuffer();
+    assert.ok(small.equals(expected), `Regenerate the thumbnail for ${id} with npm run images:generate`);
+    hashes.add(createHash('sha256').update(source).digest('hex'));
+  }
+  assert.equal(hashes.size, CAFE_ITEMS.length + 1);
+});
+
+test('all 23 dishes retain their categories, portions and prices', () => {
   assert.equal(CAFE_ITEMS.length, 23);
   const counts = { biriyani: 0, savouries: 0, sweets: 0 };
-  const hashes = new Set();
   for (const item of CAFE_ITEMS) {
     counts[getMenuCollection(item)]++;
-    assert.equal(item.imageSrc, `/images/menu-hd/${item.id}.webp`);
-    const image = await readFile(new URL(`../../../public${item.imageSrc}`, import.meta.url));
-    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
-    const metadata = await sharp(image).metadata();
-    assert.ok(metadata.width >= 1000 && metadata.height >= 1000, `${item.name} needs a high-resolution source`);
-    assert.ok(metadata.hasAlpha, `${item.name} needs a transparent surround`);
-    const stats = await sharp(image).stats();
-    assert.equal(stats.channels[3].min, 0, `${item.name} must not have an opaque white surround`);
-    hashes.add(createHash('sha256').update(image).digest('hex'));
     if (item.portions) {
       assert.deepEqual(item.portions, { half: 90, full: 150 });
-      assert.equal(item.portionImages, undefined, 'Use one Full image for both portion choices');
+      assert.equal(item.price, 90);
     } else {
       assert.equal(item.price, item.id === 'egg-puffs' ? 15 : 12);
     }
   }
-  assert.equal(hashes.size, 23);
   assert.deepEqual(counts, { biriyani: 8, savouries: 11, sweets: 4 });
 });
 
-test('plate edits retain a verifiable, untouched original for every serving image', async () => {
-  const provenance = JSON.parse(await readFile(new URL('../../../public/images/plate-edits/EDIT-SOURCES.json', import.meta.url), 'utf8'));
-  assert.equal(provenance.length, 32);
-  for (const entry of provenance) {
-    assert.ok(entry.original.startsWith('/images/'));
-    assert.ok(!entry.original.includes('plate-edits'));
-    const original = await readFile(new URL(`../../../public${entry.original}`, import.meta.url));
-    assert.equal(createHash('sha256').update(original).digest('hex'), entry.originalSha256);
-    const edited = await readFile(new URL(`../../../public${entry.edited}`, import.meta.url));
-    assert.equal(createHash('sha256').update(edited).digest('hex'), entry.editedSha256);
+test('only active menu photos and homepage cutouts ship, with their original pixels', async () => {
+  const root = new URL('../../../public/images/', import.meta.url);
+  const photos = [...CAFE_ITEMS, CHAAYA].map(item => item.id + '.webp').sort();
+  for (const folder of ['menu-photos/', 'menu-photos/thumbs/']) {
+    const names = await readdir(new URL(folder, root));
+    assert.deepEqual(names.filter(name => name.endsWith('.webp')).sort(), photos);
+  }
+  const ids = ['malabar-biriyani', ...featuredDishes.savouries, ...featuredDishes.sweets].sort();
+  const assets = JSON.parse(await readFile(new URL('menu-hd/ASSETS.json', root), 'utf8'));
+  assert.deepEqual(assets.map(asset => asset.id).sort(), ids);
+  const files = await readdir(new URL('menu-hd/', root));
+  assert.deepEqual(files.filter(name => name.endsWith('.webp')).sort(), ids.map(id => id + '.webp'));
+  for (const { id, image, sha256 } of assets) {
+    assert.ok(CAFE_ITEMS.some(item => item.id === id));
+    assert.equal(image, '/images/menu-hd/' + id + '.webp');
+    const data = await readFile(new URL('menu-hd/' + id + '.webp', root));
+    assert.equal(createHash('sha256').update(data).digest('hex'), sha256, id);
+    const metadata = await sharp(data).metadata();
+    assert.ok(metadata.hasAlpha && metadata.width >= 1000 && metadata.height >= 1000, id);
+    assert.equal((await sharp(data).stats()).channels[3].min, 0, id);
   }
 });

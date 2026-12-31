@@ -18,11 +18,7 @@ export function biriyaniPose(progress: number, kind: BiriyaniIngredient, index =
     opacity: clamp(t / .22),
   };
 }
-// Explicit beats prevent an eased sweep from rushing through the final ingredients.
-export const BIRIYANI_BUILD_VALUES = [.65, .755, .755, .825, .825, .885, .885, .91, .91, .945, .945, .975, .98, .98];
-export const BIRIYANI_BUILD_SECONDS = [0, 1.1, 1.6, 3.2, 3.6, 5.2, 5.6, 6.7, 7.1, 8.3, 8.7, 9.8, 10.2, 14];
-export const BIRIYANI_BUILD_DURATION = 14;
-export const BIRIYANI_BUILD_TIMES = BIRIYANI_BUILD_SECONDS.map(second => second / BIRIYANI_BUILD_DURATION);
-export const FOOD_TOUR_VALUES = [.11, .11, .38, .56, .58, ...BIRIYANI_BUILD_VALUES];
-export const FOOD_TOUR_DURATION = 28.8;
-export const FOOD_TOUR_TIMES = [0, 3, 6.5, 11, 14, ...BIRIYANI_BUILD_SECONDS.map(second => second + 14.8)].map(second => second / FOOD_TOUR_DURATION);
+
+// Fractions of the sticky scroll distance. Leave room for the first departure and a short final hold.
+export const FOOD_TOUR_VALUES = [.181, .38, .56, .61, .755, .91, .98, .98];
+export const FOOD_TOUR_TIMES = [0, .26, .46, .52, .63, .82, .95, 1];

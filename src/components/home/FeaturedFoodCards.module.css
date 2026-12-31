@@ -80,7 +80,7 @@
   transform: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .layer {
     opacity: 1 !important;
     transform: none !important;
@@ -191,40 +191,10 @@
 
 .menuList li {
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.7rem;
   align-items: center;
   padding: 0.35rem 0;
   border-top: 1px solid rgb(255 242 212 / 12%);
-}
-
-.menuList li span:last-child {
-  color: var(--primary, #f8c548);
-  font-variant-numeric: tabular-nums;
-}
-.portions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 0 0 1rem;
-}
-
-.portions div {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.portions dd {
-  margin: 0;
-  color: var(--primary, #f8c548);
-  font-weight: 650;
-}
-
-
-.dishName {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
 }
 
 .dishImage {

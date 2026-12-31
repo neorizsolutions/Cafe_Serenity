@@ -1,106 +1,103 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import Image, { getImageProps } from 'next/image';
-import responsiveImageLoader from '@/lib/responsive-image-loader';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { m as motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { DIRECTIONS, HOURS } from '@/constants';
+import heroImageLoader from '@/lib/hero-image-loader';
 import MotionFeatures from '../MotionFeatures';
-
-import { m as motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './CircleHero.module.css';
 import { vadaPose } from './vadaMotion';
 import TeaPour from './TeaPour';
 import BiriyaniBuild from './BiriyaniBuild';
 import { FOOD_TOUR_TIMES, FOOD_TOUR_VALUES } from './biriyaniMotion';
 
+// Match the server markup during hydration before adding static scene controls.
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+function subscribeToMotion(onChange: () => void) {
+  const query = window.matchMedia(reducedMotionQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
 const chapters = [
-  { name: 'Vada', first: 'A little', last: 'crunch.', line: 'Golden bites. Familiar comforts.', target: .11 },
-  { name: 'Chaaya', first: 'A little', last: 'Serenity.', line: 'A warm pause, poured slowly.', target: .58 },
-  { name: 'Biriyani', first: 'A little', last: 'hunger.', line: 'Kerala flavours, worth savouring.', target: .98 },
+  { name: 'Vada', last: 'crunch.', line: 'Crisp medu vada for breakfast', target: .181 },
+  { name: 'Chaaya', last: 'Serenity.', line: 'A glass of chaaya with a warm vada', target: .58 },
+  { name: 'Biriyani', last: 'hunger.', line: 'Regional biriyani for lunch', target: .98 },
 ] as const;
-function Chapter({ index, progress, active }: { index: number; progress: MotionValue<number>; active: boolean }) {
-  const ranges = index === 0 ? [0, .18, .3, 1] : index === 1 ? [0, .26, .4, .58, .72, 1] : [0, .68, .82, 1];
-  const y = useTransform(progress, ranges, index === 0 ? [0, 0, -28, -28] : index === 1 ? [28, 28, 0, 0, -28, -28] : [28, 28, 0, 0]);
-  return <motion.div className={styles.chapter} style={{ y, opacity: active ? 1 : 0, visibility: active ? 'visible' : 'hidden' }} aria-hidden={!active}>
-    <h2>{chapters[index].first}<br /><em>{chapters[index].last}</em></h2>
-    <p className={styles.sceneLine}>{chapters[index].line}</p>
+
+function DispersingVada({ progress, index, onLoad }: { progress: MotionValue<number>; index: number; onLoad: () => void }) {
+  const pose = useTransform(progress, p => vadaPose(p, index));
+  const transform = useTransform(pose, p => `translate3d(${p.x}%, ${p.y}%, 0) rotate(${p.rotate}deg) scale(${p.scale})`);
+  const opacity = useTransform(pose, p => p.opacity);
+  return <motion.div data-vada={index} className={styles.vada} style={{ transform, opacity, zIndex: index === 2 ? 3 : index === 0 ? 2 : 1 }}>
+    <Image loader={heroImageLoader} src="/images/motion-study/hero-circle-vada.webp" alt="" width={1254} height={1254}
+      sizes="(max-width: 700px) min(39vw, 19svh), min(23vw, 32svh)" loading="eager" fetchPriority="high" onLoad={index === 0 ? onLoad : undefined} />
   </motion.div>;
 }
 
-function DispersingVada({ progress, index, onLoad }: { progress: MotionValue<number>; index: number; onLoad: () => void }) {
-  const x = useTransform(progress, p => `${vadaPose(p, index).x}%`);
-  const y = useTransform(progress, p => `${vadaPose(p, index).y}%`);
-  const rotate = useTransform(progress, p => vadaPose(p, index).rotate);
-  const scale = useTransform(progress, p => vadaPose(p, index).scale);
-  const opacity = useTransform(progress, p => vadaPose(p, index).opacity);
-  return <motion.div data-vada={index} className={`${styles.food} ${styles.vada}`} style={{ x, y, rotate, scale, opacity, zIndex: index === 2 ? 3 : index === 0 ? 2 : 1 }}>
-    <Image loader={responsiveImageLoader} src="/images/motion-study/hero-circle-vada.webp" alt="" width={1254} height={1254} sizes="(max-width: 700px) min(39.6vw, 21.56svh), (max-width: 1023px) 22vw, min(23.32vw, 33.44svh)" loading="eager" fetchPriority="high" onLoad={index === 0 ? onLoad : undefined} />
-  </motion.div>;
-}
 export default function CircleHero({ forceReducedMotion = false }: { forceReducedMotion?: boolean }) {
   return <MotionFeatures><HeroScenes forceReducedMotion={forceReducedMotion} /></MotionFeatures>;
 }
 
 function HeroScenes({ forceReducedMotion }: { forceReducedMotion: boolean }) {
-  const region = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const reduced = forceReducedMotion || Boolean(prefersReducedMotion);
+  const track = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeToMotion, () => window.matchMedia(reducedMotionQuery).matches, () => false,
+  );
+  const reduced = forceReducedMotion || prefersReducedMotion;
   const [active, setActive] = useState(0);
   const [loadedThrough, setLoadedThrough] = useState(0);
-  const warmedImages = useRef<HTMLImageElement[]>([]);
-  const warmNextScene = () => {
-    if (warmedImages.current.length) return;
-    // Warm files without mounting hidden animation/SVG/filter trees during startup.
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      for (const [src, width, height] of [
-        ['/images/motion-study/hero-chaaya-empty.webp', 1118, 1407],
-        ['/images/motion-study/hero-sculpted-chaaya.webp', 1220, 1289],
-      ] as const) {
-        const { props } = getImageProps({ src, width, height, alt: '', loader: responsiveImageLoader, sizes: '(max-width:700px) 65vw, 38vw' });
-        const image = new window.Image();
-        image.fetchPriority = 'low';
-        image.decoding = 'async';
-        image.sizes = props.sizes ?? '';
-        image.srcset = props.srcSet ?? '';
-        image.src = props.src;
-        warmedImages.current.push(image);
-      }
-    }));
-  };
-  const { scrollYProgress } = useScroll({ target: region, offset: ['start start', 'end end'] });
-  // The same food beats are scrubbed directly by scroll position: no timer or inertia.
+  const { scrollYProgress } = useScroll({ target: track, offset: ['start start', 'end end'] });
   const scrollProgress = useTransform(scrollYProgress, FOOD_TOUR_TIMES, FOOD_TOUR_VALUES);
-  const still = useMotionValue(.11);
+  const still = useMotionValue<number>(chapters[0].target);
   const progress = reduced ? still : scrollProgress;
+
   useMotionValueEvent(progress, 'change', value => {
-    const next = value < .32 ? 0 : value < .74 ? 1 : 2;
+    const next = value < .32 ? 0 : value < .73 ? 1 : 2;
     if (next !== active) setActive(next);
-    // Start the next scene well before its first visible animation frame.
-    const upcoming = reduced ? next : value >= .35 ? 2 : value > .11 ? 1 : 0;
+    const upcoming = reduced ? next : value >= .30 ? 2 : value > .19 ? 1 : 0;
     if (upcoming > loadedThrough) setLoadedThrough(upcoming);
   });
-  const backgroundColor = useTransform(progress, [0, .21, .43, .62, .84, 1], ['#294b3b', '#294b3b', '#573426', '#573426', '#ac3f25', '#ac3f25']);
-  function goTo(index: number) {
-    const next = (index + 3) % 3;
-    still.set(chapters[next].target);
-    setActive(next);
+
+  function prepareTea() {
+    if (reduced) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => setLoadedThrough(level => Math.max(1, level))));
   }
-  return <motion.div className={styles.preview} style={{ backgroundColor }}>
-    <section data-food-hero ref={region} className={`${styles.journey} ${reduced ? styles.reduced : ''}`} aria-labelledby="hero-heading">
-      <motion.div className={styles.stage} style={{ backgroundColor }}>
-        <h1 id="hero-heading" className={styles.accessibleNote}>Café Serenity — Biriyani and Kerala snacks in Kakkanad, Kochi</h1>
-        <div className={styles.copy}><div className={styles.chapters}>{chapters.map((_, index) => <Chapter key={index} index={index} progress={progress} active={active === index} />)}</div></div>
-        <div className={styles.visual} aria-hidden="true">
-          {[0, 1, 2].map(index => <DispersingVada key={index} progress={progress} index={index} onLoad={warmNextScene} />)}
-          {loadedThrough >= 1 && <TeaPour progress={progress} reduced={reduced} />}
-          {loadedThrough >= 2 && <BiriyaniBuild progress={progress} reduced={reduced} />}
+
+  const tea = useTransform(progress, [.22, .4], [0, 1]);
+  const rice = useTransform(progress, [.61, .79], [0, 1]);
+
+  return <section data-food-hero className={`${styles.journey} ${reduced ? styles.reduced : ''}`} aria-labelledby="hero-heading">
+    <div ref={track} className={styles.track} aria-hidden="true" />
+    <div className={styles.stage}>
+      <motion.div className={styles.teaBackground} style={{ opacity: tea }} />
+      <motion.div className={styles.riceBackground} style={{ opacity: rice }} />
+      <h1 id="hero-heading" className={styles.accessibleNote}>Café Serenity — Kerala breakfast, chaaya and biriyani in Kakkanad, Kochi</h1>
+      <div className={styles.copy}>
+        <h2>A little<br /><em>{chapters[active].last}</em></h2>
+        <p className={styles.sceneLine}>{chapters[active].line}</p>
+      </div>
+      <div className={styles.visual} aria-hidden="true">
+        {[0, 1, 2].map(index => <DispersingVada key={index} progress={progress} index={index} onLoad={prepareTea} />)}
+        {loadedThrough >= 1 && (!reduced || active === 1) && <TeaPour progress={progress} reduced={reduced} />}
+        {loadedThrough >= 2 && (!reduced || active === 2) && <BiriyaniBuild progress={progress} reduced={reduced} />}
+      </div>
+      <div className={styles.actions}>
+        <div>
+          <Link href="/cafe-menu" className={styles.primary}>View menu <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <a href={DIRECTIONS} className={styles.directions}>Directions <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
-        {reduced && <nav className={styles.controls} aria-label="Food scenes">
-          <button type="button" aria-label="Previous food scene" onClick={() => goTo(active - 1)}><ChevronLeft size={18} /></button>
-          <button type="button" aria-label="Next food scene" onClick={() => goTo(active + 1)}><ChevronRight size={18} /></button>
-        </nav>}
-        <p className={styles.accessibleNote}>AI-generated food illustrations, not actual Café Serenity product photographs. Scene: {chapters[active].name}.</p>
-      </motion.div>
-    </section>
-  </motion.div>;
+        <p>{HOURS.label}</p>
+      </div>
+      {reduced && <nav className={styles.controls} aria-label="Food scenes">
+        {chapters.map(({ name, target }, index) => (
+          <button key={name} type="button" aria-label={name} aria-pressed={active === index} onClick={() => still.set(target)} />
+        ))}
+      </nav>}
+      <p className={styles.accessibleNote}>Illustration of {chapters[active].name}.</p>
+    </div>
+  </section>;
 }

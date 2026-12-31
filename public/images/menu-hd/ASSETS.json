@@ -1,50 +1,5 @@
 [
   {
-    "id": "ambur-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/ambur-biriyani.webp",
-    "width": 1263,
-    "height": 1246,
-    "bytes": 713214,
-    "sha256": "b97fd2c6d4b1bdd8bd8848db3f0e14bcca9b62c58221e6b43994b675ec3ea095"
-  },
-  {
-    "id": "chettinad-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/chettinad-biriyani.webp",
-    "width": 1254,
-    "height": 1254,
-    "bytes": 791154,
-    "sha256": "5b34d74e972441845f4534d485d056e33ef4a999b56c7c7fb86d69ab6b310aaf"
-  },
-  {
-    "id": "cutlet",
-    "image": "/images/menu-hd/cutlet.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 387270,
-    "sha256": "10f6cb027f7543b88cd4f579e8300666775629ef4083616cf0a55ba6e34f82fa",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
-    "id": "dhilli-darbar-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/dhilli-darbar-biriyani.webp",
-    "width": 1263,
-    "height": 1246,
-    "bytes": 724280,
-    "sha256": "0bce619d9208c871cc2d8c02b0247ec5a5dcf95a3512d3102ce570bbcded236e"
-  },
-  {
-    "id": "egg-bajji",
-    "composition": "One piece, isolated with transparent background",
-    "image": "/images/menu-hd/egg-bajji.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 227562,
-    "sha256": "ded6d41403ff4d3d0a4feb3a6aed4eeab91bddb8d6cc6aaf46b7ed9258afdd38"
-  },
-  {
     "id": "egg-puffs",
     "composition": "One piece, isolated with transparent background",
     "image": "/images/menu-hd/egg-puffs.webp",
@@ -63,24 +18,6 @@
     "composition": "One piece, isolated with transparent background"
   },
   {
-    "id": "hyderabadi-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/hyderabadi-biriyani.webp",
-    "width": 1263,
-    "height": 1246,
-    "bytes": 726068,
-    "sha256": "0ca44a21f7c318800ef8cca13364919002286267b242115b63dae8bf461cc9ed"
-  },
-  {
-    "id": "idli",
-    "image": "/images/menu-hd/idli.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 232736,
-    "sha256": "1562ef71bcc6ee4c09c10ff0a1150cce1b7cf2cca26119934895657bb1837574",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
     "id": "kesari",
     "image": "/images/menu-hd/kesari.webp",
     "width": 1200,
@@ -88,15 +25,6 @@
     "bytes": 261086,
     "sha256": "6c40facaa234c835e3783cc8e692981b2273c48a46db6606d6d79ff55ccf6254",
     "composition": "One piece, isolated with transparent background"
-  },
-  {
-    "id": "kozhikode-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/kozhikode-biriyani.webp",
-    "width": 1266,
-    "height": 1242,
-    "bytes": 668086,
-    "sha256": "95cc2a7c019c2c186adac91eb36fa4e6a2deb2218c24f0dedb5f82576a9f8cf2"
   },
   {
     "id": "kozhukatta",
@@ -117,15 +45,6 @@
     "sha256": "a401162c4c1c2b68fd7be2963233f8914872905ceaa4c05d9291be0c361c41c8"
   },
   {
-    "id": "mulaku-bajji",
-    "image": "/images/menu-hd/mulaku-bajji.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 114152,
-    "sha256": "8b8fdbfab3f02f15d5915c5ffc0cce0cb9822005802cb5f1f1f38d185814e192",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
     "id": "parippu-vada",
     "image": "/images/menu-hd/parippu-vada.webp",
     "width": 1200,
@@ -142,68 +61,5 @@
     "height": 1200,
     "bytes": 116892,
     "sha256": "719d3bf0b4e0aa4df3c56f2e528d885056159f6600160dc0c1daa72c556855fd"
-  },
-  {
-    "id": "poricha-pathiri",
-    "image": "/images/menu-hd/poricha-pathiri.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 310694,
-    "sha256": "bbeb594baead64e87d8e3937f12bf14b8783f271bef1b029f9e58b4e6ecc77bd",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
-    "id": "ravuthar-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/ravuthar-biriyani.webp",
-    "width": 1275,
-    "height": 1234,
-    "bytes": 610014,
-    "sha256": "84d8ad17a849987364d77ad535b9f3b389437e09d389a9f50bc6bdc820d08b91"
-  },
-  {
-    "id": "samosa",
-    "image": "/images/menu-hd/samosa.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 210606,
-    "sha256": "fdd1dc0195047ae36412cbbc451d3ebe0f395feaebcaf08d4a246e92de923ec9",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
-    "id": "sukhiyan",
-    "image": "/images/menu-hd/sukhiyan.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 350972,
-    "sha256": "31708d0e1b6124a1b209502057e12f5994fc2206ddf9fa2219942f877089e32b",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
-    "id": "thalappakatti-biriyani",
-    "composition": "Full regional biriyani portion",
-    "image": "/images/menu-hd/thalappakatti-biriyani.webp",
-    "width": 1269,
-    "height": 1240,
-    "bytes": 645988,
-    "sha256": "4e8dc391aba0e9f342ad836fb4a83bc34588a2c21d800ae916c342ef499f5496"
-  },
-  {
-    "id": "ulli-vada",
-    "image": "/images/menu-hd/ulli-vada.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 394916,
-    "sha256": "49347faababa2485a2a968d249331b0badb5bf43dcdbcf3a9eed55c4dc1d91fd",
-    "composition": "One piece, isolated with transparent background"
-  },
-  {
-    "id": "vada",
-    "image": "/images/menu-hd/vada.webp",
-    "width": 1200,
-    "height": 1200,
-    "bytes": 331030,
-    "sha256": "7448177d5753c4f6375d1cbd1d3b8b0698a32c407af818ca87fabf325f2a7616",
-    "composition": "One piece, isolated with transparent background"
   }
 ]

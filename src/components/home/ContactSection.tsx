@@ -1,19 +1,49 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { CONTACT_DETAILS } from '@/constants';
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { askCafe, CONTACT_DETAILS, DIRECTIONS, EMAIL_LINK, FULL_ADDRESS, HOURS, PHONE_LINK, REVIEWS } from '@/constants';
+import Storefront from './Storefront';
+import styles from './ContactSection.module.css';
 
 export default function ContactSection({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? 'h1' : 'h2';
-  const address = `${CONTACT_DETAILS.address.street}, ${CONTACT_DETAILS.address.locality}, ${CONTACT_DETAILS.address.city}, ${CONTACT_DETAILS.address.state} ${CONTACT_DETAILS.address.zipCode}`;
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Café Serenity '+address)}`;
-  const actions = [
-    { title: 'Explore our menu', detail: 'Biriyani, snacks & your next favourite.', label: 'Take a look', href: '/cafe-menu', icon: 'menu' },
-    { title: 'Give us a call', detail: CONTACT_DETAILS.phone, label: 'Call the café', href: `tel:${CONTACT_DETAILS.phone.replace(/\s/g,'')}`, icon: 'phone' },
-    { title: 'Say hello on WhatsApp', detail: 'Ask about the menu or availability.', label: 'Start a chat', href: CONTACT_DETAILS.whatsapp, icon: 'whatsapp' },
-  ];
-  return <section id="location" className="serenity-contact editorial" aria-labelledby="contact-heading"><div className="mx-auto max-w-7xl px-6 lg:px-8">
-    <div className="contact-intro"><Heading id="contact-heading">Let’s make it<br /><span>a café kind of day.</span></Heading><p>Drop by Kakkanad. We’ll help you find your favourite.</p></div>
-    <div className="contact-actions">{actions.map(action=><Link key={action.icon} href={action.href} {...(action.icon === 'whatsapp' ? {target:'_blank',rel:'noopener noreferrer'} : {})} className="contact-action"><Image src={`/images/icons/${action.icon}.svg`} alt="" width={56} height={56} /><h3>{action.title}</h3><p>{action.detail}</p><span className="contact-action-label">{action.label}<span aria-hidden="true">↗</span></span></Link>)}</div>
-    <div className="contact-location"><div className="location-art" aria-hidden="true"><div className="location-art-ring" /><svg width="55" height="55" style={{ width: 55, height: 55, flexShrink: 0 }} viewBox="0 0 48 48" fill="none"><path d="M38 20c0 11-14 23-14 23S10 31 10 20a14 14 0 1 1 28 0Z" fill="#85671F"/><circle cx="24" cy="20" r="5" fill="#F7F4EE"/></svg><span>Kakkanad, Kochi</span></div><div className="location-copy"><h3>Find a little serenity<br />in Kakkanad.</h3><address>{address}</address><p>For today’s opening hours and availability, give us a call before you visit.</p><a href={directions} target="_blank" rel="noopener noreferrer" className="serenity-text-link">Get directions <span aria-hidden="true">↗</span></a></div></div>
-  </div></section>;
+  const Subheading = standalone ? 'h2' : 'h3';
+  return (
+    <section id="location" className={styles.contact} aria-labelledby="contact-heading">
+      <div className={styles.intro}>
+        <div>
+          <Heading id="contact-heading">Visit us in<br /><em>Kakkanad.</em></Heading>
+          <p className={styles.hours}><Clock3 size={20} aria-hidden="true" />{HOURS.label}</p>
+          <address>{FULL_ADDRESS}</address>
+          <a className="brand-button" href={DIRECTIONS}>Get directions <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <div className={styles.details}>
+            <a href={PHONE_LINK}>
+              <Phone aria-hidden="true" /><span>Call the café<strong>{CONTACT_DETAILS.phone}</strong></span>
+            </a>
+            <a href={askCafe('Hi, could I check what’s available at the café today?')}>
+              <MessageCircle aria-hidden="true" /><span>Ask about today’s menu<strong>Chat on WhatsApp ↗</strong></span>
+            </a>
+            <a href={EMAIL_LINK}>
+              <Mail aria-hidden="true" /><span>Email the café<strong className={styles.email}>{CONTACT_DETAILS.email}</strong></span>
+            </a>
+          </div>
+        </div>
+        <figure className={styles.front}>
+          <Storefront eager />
+          <figcaption><MapPin size={18} aria-hidden="true" />Look for the gold Café Serenity sign in Kunnumpuram.</figcaption>
+        </figure>
+      </div>
+      <div className={styles.info}>
+        <div>
+          <Subheading>At the counter</Subheading>
+          <p>Space is limited and you may need to stand to eat. If you need seating, step-free access or nearby parking, please call before you set out.</p>
+          <a href={REVIEWS} className="brand-inline-link">Read reviews on Google ↗</a>
+        </div>
+        <div>
+          <Subheading>Taking food away?</Subheading>
+          <p>Ask at the counter or message us to check the selection, packing and pickup time. Wait for the team to confirm before you travel.</p>
+          <Link href="/cafe-menu" className="brand-inline-link">View menu ↗</Link>
+        </div>
+      </div>
+    </section>
+  );
 }

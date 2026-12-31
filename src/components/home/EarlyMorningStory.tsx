@@ -49,6 +49,7 @@ function BreakfastPiece({
       }}
     >
       <Image
+        ahead={500}
         src={piece.src}
         alt=""
         fill
@@ -76,19 +77,16 @@ function MorningStory() {
       <div className={styles.container}>
         <div className={styles.storyCol}>
           <h2 id="morning-story-heading" className={styles.headline}>
-            Your day starts early.
+            Breakfast in
             <br />
-            <em>So do we.</em>
+            <em>Kakkanad.</em>
           </h2>
           <p className={styles.narrative}>
-            For the early risers, the first-shift workers, and everyone starting their day before the city fully wakes. At Café Serenity, a comforting breakfast is ready to be part of your morning.
+            Heading to your first shift? Start with soft idli, a crisp vada and a glass of chaaya near Civil Station. Ask at the counter about today’s chutney and sambar.
           </p>
-          <div className={styles.microDetail}>
-            <p className={styles.microcopy}>An early start deserves a good breakfast.</p>
-          </div>
           <div className={styles.ctaWrapper}>
-            <Link href="/cafe-menu" className={styles.ctaButton}>
-              <span>Explore our menu</span>
+            <Link href="/cafe-menu#breakfast" className={styles.ctaButton}>
+              <span>See breakfast</span>
               <span className={styles.ctaIcon} aria-hidden="true">↗</span>
             </Link>
           </div>

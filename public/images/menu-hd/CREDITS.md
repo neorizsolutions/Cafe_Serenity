@@ -1,6 +1,6 @@
 # Café Serenity menu artwork
 
-The active savouries and sweets use one generated food piece per image on a transparent background. The eight Biriyani illustrations show a full serving on a charcoal plate. All images are illustrative.
+The homepage uses six transparent, single-piece illustrations and a full plate of Malabar Biriyani. The Food Guide shares the biriyani artwork. The separate menu uses the AI-generated images in `../menu-photos/`.
 
 ## Previous collection
 

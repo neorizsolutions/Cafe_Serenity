@@ -8,6 +8,7 @@ import { constructMetadata } from '@/utils/seo';
 import SkipToContent from '@/components/layout/SkipToContent';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import VisitEvents from '@/components/layout/VisitEvents';
 import ScrollToTop from '@/components/layout/ScrollToTop';
 
 const geistSans = Geist({
@@ -29,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} dark font-sans h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} dark font-sans h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {/* Accessibility Skip Link */}
         <SkipToContent />
@@ -47,6 +48,7 @@ export default function RootLayout({
         
         {/* Navigation Helpers */}
         <ScrollToTop />
+        <VisitEvents />
       </body>
     </html>
   );

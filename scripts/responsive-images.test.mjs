@@ -1,12 +1,26 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(await readFile(path.join(root, 'src/lib/responsive-images.json'), 'utf8'));
+
+test('delivery directories contain exactly the versions used by the current manifests', async () => {
+  const hero = JSON.parse(await readFile(path.join(root, 'src/lib/hero-images.json'), 'utf8'));
+  const expected = {
+    responsive: Object.values(manifest).flatMap(({ directory, widths }) => widths.map(width => `${directory}/${width}.webp`)),
+    'hero-delivery': Object.values(hero).flat().map(({ url }) => url),
+  };
+  for (const [dir, urls] of Object.entries(expected)) {
+    const entries = await readdir(path.join(root, 'public/images', dir), { recursive: true });
+    const actual = entries.filter(name => name.endsWith('.webp'))
+      .map(name => '/images/' + dir + '/' + name.split(path.sep).join('/'));
+    assert.deepEqual(actual.sort(), urls.sort(), dir);
+  }
+});
 
 test('responsive files exist, use lossless WebP, retain alpha and never upscale; sources remain unchanged', async () => {
   for (const [source, asset] of Object.entries(manifest)) {
@@ -25,7 +39,7 @@ test('responsive files exist, use lossless WebP, retain alpha and never upscale;
 });
 
 test('lossless exports preserve resized visible pixels and alpha', async () => {
-  for (const source of ['/images/cafe-serenity-shop-logo.png', '/images/motion-study/hero-circle-vada.webp', '/images/menu-hd/malabar-biriyani.webp']) {
+  for (const source of ['/images/cafe-serenity-shop-logo.png', '/images/motion-study/biriyani-side-pickle.webp', '/images/menu-hd/malabar-biriyani.webp']) {
     const asset = manifest[source];
     for (const width of [288, 320]) {
       const actual = await sharp(path.join(root, 'public', asset.directory, `${width}.webp`)).ensureAlpha().raw().toBuffer();

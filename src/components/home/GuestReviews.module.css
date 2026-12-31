@@ -1,0 +1,128 @@
+.section {
+  --ink: #193c30;
+  --paper: #fff9ed;
+  --tea: #934322;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-margin-top: var(--site-header-height);
+}
+.layout {
+  --columns: minmax(0, 1fr) clamp(19rem, 28vw, 28rem) minmax(0, 1fr);
+  display: grid;
+  grid-template-columns: var(--columns);
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 4vw, 4.5rem);
+  isolation: isolate;
+}
+.intro {
+  grid-area: 1 / 2;
+  place-self: center;
+  text-align: center;
+  z-index: 1;
+}
+.intro h2 {
+  font: 400 clamp(3.1rem, 5.1vw, 5.2rem)/1 Georgia, serif;
+  letter-spacing: -.05em;
+  margin: 0 0 2rem;
+  color: var(--ink) !important;
+}
+.intro h2 em {
+  display: block;
+  color: var(--tea) !important;
+}
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  font-size: .975rem;
+  font-weight: 550;
+}
+.circle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: color .2s, background-color .2s;
+}
+.all:hover .circle { color: var(--paper); background: var(--ink); }
+.section :focus-visible { outline: 3px solid var(--tea); outline-offset: 4px; }
+
+.viewport {
+  grid-area: 1 / 1 / 2 / -1;
+  height: clamp(36rem, 78svh, 49rem);
+  overflow: clip;
+  mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+}
+.wall {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: start;
+}
+.lane {
+  animation: rise 76s linear infinite paused;
+}
+.lane:last-child { grid-column: 3; }
+.entry {
+  padding: clamp(2.5rem, 4vw, 4rem) 8% 0 0;
+}
+/* Both copies need the same indent even with an odd number of cards per lane. */
+.entry[data-inset=true] { padding-inline: 8% 0; }
+.lane:last-child .entry { padding-block: 1rem clamp(1.5rem, 4vw - 1rem, 3rem); }
+.card {
+  background: #f4ead6;
+  border-radius: .95rem;
+  padding: clamp(1.4rem, 2.3vw, 2.35rem);
+}
+.stars {
+  display: block;
+  font: 400 1.17rem/1.25 'Segoe UI Symbol', sans-serif;
+  letter-spacing: .13em;
+  white-space: nowrap;
+  color: #9e5c09;
+}
+.section blockquote {
+  font: 400 clamp(1.28rem, 1.85vw, 1.82rem)/1.27 Georgia, serif;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+  margin-top: 1rem;
+}
+.card figcaption {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  font-size: .94rem;
+  font-weight: 550;
+}
+.card figcaption::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+@keyframes rise {
+  to { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The fixed viewport reserves space while the offscreen lanes skip layout. */
+  .viewport { content-visibility: auto; }
+  .viewport[data-moving=true] :is(.lane, .wall) { animation-play-state: running; }
+}
+
+@media (max-width: 55rem) {
+  .layout { display: block; max-width: 38rem; padding-inline: clamp(1rem, 5vw, 2rem); }
+  .intro { padding-block: 2rem 1rem; }
+  .intro h2 { font-size: clamp(2.75rem, 10vw, 3.8rem); margin-block: .3rem 1.35rem; text-wrap: balance; }
+  .intro h2 em { display: inline; }
+  .all { gap: .65rem; font-size: .925rem; }
+  .viewport { height: clamp(24rem, 55svh, 34rem); }
+  .wall { display: flex; flex-direction: column; animation: rise 145s linear infinite paused; }
+  .lane { display: contents; animation: none; }
+  .lane .entry, .lane:last-child .entry { padding: 1.5rem 4% 0 0; }
+  .lane:last-child .entry { padding-inline: 4% 0; }
+  .card { padding: clamp(1.25rem, 5.5vw, 2rem); }
+  .card blockquote { margin-top: .8rem; font-size: clamp(1.3rem, 5.5vw, 1.65rem); }
+  .card figcaption { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circle { transition: none; }
+}

@@ -12,10 +12,11 @@
 }
 
 .intro {
-  padding-block: clamp(2.75rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem);
+  padding-block: clamp(1.4rem, 4vw, 3.5rem) 0.6rem;
 }
 
 .help {
+  padding-top: 3rem;
   padding-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 
@@ -30,14 +31,13 @@
 }
 
 .intro h1 {
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2.6rem, 6vw, 5rem);
 }
 
 .help h2 {
   font-size: clamp(1.85rem, 4vw, 3rem);
 }
 
-.intro p,
 .help p {
   margin: 0.8rem 0 0;
   max-width: 56ch;
@@ -64,17 +64,7 @@
   gap: 0 1.5rem;
 }
 
-.menu :global(.menu-discovery.editorial-discovery) {
-  background: var(--background);
-  border-block: 0;
-  box-shadow: none;
-}
-
-.menu :global(.editorial-collection-intro) {
-  border-top: 0;
-  padding-top: 0;
-}
-
-.menu :global(.editorial-menu-collection) {
-  margin-top: clamp(1.75rem, 5vw, 3.5rem);
+@media (max-height: 640px) and (max-width: 640px) {
+  .intro { padding-block: 1rem .35rem; }
+  .intro h1 { font-size: 2.125rem; }
 }

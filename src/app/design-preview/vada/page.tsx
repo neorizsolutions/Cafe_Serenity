@@ -31,7 +31,7 @@ export default function VadaShowcasePreviewPage() {
         }}
       >
         <span>
-          <strong style={{ color: '#F8C548' }}>Stage 1 Prototype:</strong> Single Snack Showcase (Medu Vada · ₹12)
+          <strong style={{ color: '#F8C548' }}>Stage 1 Prototype:</strong> Single Snack Showcase (Medu Vada)
         </span>
         <Link
           href="/cafe-menu"

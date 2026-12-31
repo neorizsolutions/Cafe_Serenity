@@ -90,21 +90,13 @@ export default function VadaShowcase({
           </div>
         </div>
 
-        {/* Card Copy & Pricing */}
+        {/* Card Copy */}
         <div className={styles.content}>
-          <div className={styles.headerRow}>
-            <div className={styles.titleArea}>
-              <p className={styles.subtitle}>Traditional Kerala Snack</p>
-              <h2 className={styles.title}>
-                Medu <span className={styles.titleAccent}>Vada</span>
-              </h2>
-            </div>
-
-            {/* Price Block */}
-            <div className={styles.priceBlock} aria-label="Price: 12 rupees each">
-              <span className={styles.price}>₹12</span>
-              <span className={styles.unit}>per piece</span>
-            </div>
+          <div className={styles.titleArea}>
+            <p className={styles.subtitle}>Traditional Kerala Snack</p>
+            <h2 className={styles.title}>
+              Medu <span className={styles.titleAccent}>Vada</span>
+            </h2>
           </div>
 
           {/* Minimal Sensory Description */}
