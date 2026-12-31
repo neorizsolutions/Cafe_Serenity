@@ -27,7 +27,7 @@
 
 .guide em { color: var(--primary) !important; }
 .guide section { scroll-margin-top: var(--site-header-height); }
-.guide :is(.portions, a, summary) { scroll-margin-top: calc(var(--site-header-height) + 1.25rem); }
+.guide :is(.portions, summary) { scroll-margin-top: calc(var(--site-header-height) + 1.25rem); }
 .guide :focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 .guide p:not(.eyebrow), .varieties dd {
@@ -98,32 +98,10 @@
   line-height: 1.55;
 }
 
-.chapters, .visit {
+.visit {
   background: #203c30;
   border-block: 1px solid var(--rule);
 }
-
-.chapters .wrap {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-block: 1.05rem;
-}
-
-.chapters a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(.65rem, 1.15vw, 1.3rem);
-  min-height: 48px;
-  padding-inline: .6rem;
-  font-weight: 550;
-  font-size: clamp(1rem, 1.18vw, 1.125rem);
-}
-
-.chapters a + a { border-left: 1px solid var(--rule); }
-.icon, .down, .snack svg { color: var(--primary); flex: none; }
-.down { opacity: .85; }
-.chapters a:hover, .snack:hover h3 { color: var(--primary) !important; }
 
 .story {
   display: grid;
@@ -138,21 +116,6 @@
   height: auto;
   border-radius: 1rem;
 }
-
-.guide p a { color: #ffda84; text-decoration: underline; text-underline-offset: .21em; }
-.guide p a:hover, .guide .link:hover, .varieties a:hover { color: var(--cream); }
-.link, .varieties dt a {
-  display: inline-flex;
-  align-items: center;
-  gap: .8rem;
-  min-height: 44px;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.link { border-bottom: 1px solid #f8c54870; }
-.link svg { width: 1.15rem; flex: none; }
-.story .link { margin-top: 1.25rem; }
 
 .lunch { border-top: 1px solid var(--rule); }
 .lunch .story { padding-bottom: clamp(2.4rem, 4vw, 4rem); }
@@ -183,37 +146,27 @@
 .varieties summary svg { color: var(--primary); flex: none; }
 .varieties[open] summary svg { transform: rotate(180deg); }
 .varieties dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; }
-.varieties dl div { border-top: 1px solid var(--rule); padding-block: .75rem 1.3rem; }
-.varieties dd { margin: 0; font-size: 1rem; }
-.varieties .link { margin-block: .5rem 1.6rem; }
+.varieties dl div { border-top: 1px solid var(--rule); padding-block: 1.3rem; }
+.varieties dt { font-weight: 600; }
+.varieties dd { margin: .35rem 0 0; font-size: 1rem; }
 
 .tea { padding-block: var(--space); }
 .pairings {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.5rem, 3vw, 3rem);
-  margin-block: clamp(1.8rem, 3vw, 3rem) 2rem;
+  margin-top: clamp(1.8rem, 3vw, 3rem);
 }
 
-.snack { display: block; }
 .snack img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: .85rem; }
-.snack h3 { margin-top: 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.snack h3 { margin-top: 1.4rem; }
 .snack span { display: block; color: #eac982; margin-top: .5rem; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
-.visit .wrap {
-  padding-block: clamp(3rem, 5vw, 5rem);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.6rem;
-}
+.visit .wrap { padding-block: clamp(3rem, 5vw, 5rem); text-align: center; }
+.visit p { margin-inline: auto; }
 
 .visit h2 { font-size: clamp(2.2rem, 3.5vw, 3.25rem); }
 
 @container food-guide (max-width: 60rem) {
-  .chapters .wrap { width: calc(100% - 2rem); }
-  .chapters a { gap: .55rem; }
   .cover { object-position: 40% center; }
   .hero .wrap .lead { max-width: 42vw; }
   .story { gap: 2rem; }
@@ -234,31 +187,9 @@
   .hero h1 { font-size: clamp(min(3.65rem, 25vw), 16vw, 6rem); }
   .hero .wrap .lead { max-width: 38ch; margin-top: 1rem; }
   .eyebrow { margin-bottom: 1rem; font-size: .72rem; }
-  .chapters .wrap { grid-template-columns: 1fr 1fr; padding-block: .45rem; }
-  .chapters a { min-height: 3.6rem; padding-inline: 3vw; font-size: .95rem; }
-  .chapters a:nth-child(odd) { border-left: 0; }
-  .chapters a:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  .icon { width: 21px; }
-  .down { margin-left: auto; width: 15px; }
   .story, .pairings, .varieties dl { grid-template-columns: minmax(0, 1fr); }
   .story { gap: 1.8rem; }
   .plate { width: min(78vw, 22rem); grid-row: 1; }
   .pairings { gap: 2.6rem; }
   .snack h3 { margin-top: 1.15rem; }
-}
-
-@container food-guide (max-width: 23.5rem) {
-  .chapters a { padding-inline: 2vw; font-size: .9rem; }
-  .down { display: none; }
-}
-
-@container food-guide (max-width: 19rem) {
-  .chapters .wrap { grid-template-columns: minmax(0, 1fr); }
-  .chapters a + a { border-left: 0; border-top: 1px solid var(--rule); }
-}
-
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .link svg, .snack svg, .down { transition: transform .2s ease; }
-  .link:hover svg, .snack:hover svg { transform: translate(2px, -2px); }
-  .chapters a:hover .down { transform: translateY(3px); }
 }

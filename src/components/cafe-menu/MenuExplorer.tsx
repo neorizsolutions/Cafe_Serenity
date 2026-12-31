@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { askCafe } from '@/constants';
 import { BREAKFAST_IDS, CAFE_ITEMS, CHAAYA, matchesDish } from '@/data/cafe-menu/items';
 import { getMenuCollection } from '@/data/cafe-menu/collections';
 import { recordVisitEvent } from '@/components/layout/VisitEvents';
@@ -72,7 +71,6 @@ export default function MenuExplorer() {
       <h2>Looking for something else?</h2>
       <p>Try a shorter name, or check what’s available at the counter.</p>
       <button type="button" onClick={() => filter('all')}>Show the full menu</button>
-      <a href={askCafe('Hi, could I check whether you serve ' + Array.from(needle).slice(0, 100).join('') + '?')}>Ask on WhatsApp ↗</a>
     </div>}
     {results.map((group, groupIndex) => <section key={group.id} id={group.anchor} className={styles.collection} aria-labelledby={group.id + '-heading'}>
       {group.id === 'savouries' && <span id="category-snacks" aria-hidden="true" className={styles.anchor} />}
@@ -85,9 +83,6 @@ export default function MenuExplorer() {
             <div className={styles.title}><h3>{CHAAYA.name}</h3></div>
             <span lang="ml">{CHAAYA.malayalam}</span>
             <p>Tea by the glass. Pair it with Parippu Vada or a soft Kozhukatta.</p>
-          </div>
-          <div className={styles.choices}>
-            <a href={askCafe('Hi, how much is a glass of chaaya today?')}>Ask for the price ↗</a>
           </div>
         </article>}
         {group.dishes.map((item, index) =>

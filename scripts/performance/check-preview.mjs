@@ -70,13 +70,18 @@ async function checkPages(page) {
       const content = document.body.cloneNode(true);
       content.querySelectorAll('script, style').forEach(el => el.remove());
       if (location.pathname === '/cafe-menu') {
-        content.querySelectorAll('article strong, article button').forEach(el => el.remove());
+        content.querySelectorAll('article strong').forEach(el => el.remove());
       }
       return content.textContent;
     });
     assert.doesNotMatch(copy, /₹|Images are AI-generated|Actual servings may vary|Food images are illustrative/i, path);
     assert.doesNotMatch(meta.description, /₹/);
+    if (path === '/about' || path === '/blog') {
+      assert.equal(await page.locator('main a').count(), 0, path + ' content has a link');
+    }
     if (path === '/cafe-menu') {
+      assert.equal(await page.locator('article a').count(), 0);
+      assert.equal(await page.locator('article button:not([aria-haspopup=dialog])').count(), 0);
       const prices = await page.locator('article').evaluateAll(rows =>
         Object.fromEntries(rows.map(row => [row.id, row.textContent.match(/₹\d+/g) ?? []])));
       for (const dish of CAFE_ITEMS) {
@@ -110,21 +115,14 @@ async function checkPages(page) {
       await page.locator('details[open] p').first().waitFor();
     }
     if (path === '/blog') {
-      const sections = page.getByRole('navigation', {name: 'Food guide sections'}).locator('a');
-      assert.equal(await sections.count(), 4);
-      for (const link of await sections.all()) {
-        const hash = await link.getAttribute('href');
-        await link.click();
-        await page.waitForURL(origin + path + hash);
-        const target = await page.locator(hash).boundingBox();
-        const header = await page.locator('.brand-header').boundingBox();
-        assert.ok(target.y >= header.height - 1 && target.y < page.viewportSize().height, hash);
+      for (const id of ['breakfast-guide', 'biriyani-guide', 'portion-guide', 'sweet-and-savoury']) {
+        assert.ok(meta.ids.includes(id), 'Missing guide section ' + id);
       }
       const compare = page.locator('#biriyani-guide details');
       await compare.locator('summary').click();
       await compare.locator('dl').waitFor();
-      assert.deepEqual(await compare.locator('dt a').evaluateAll(anchors => anchors.map(a => a.hash.slice(1))),
-        CAFE_ITEMS.filter(dish => dish.category === 'biriyani').map(dish => dish.id));
+      assert.deepEqual(await compare.locator('dt').allTextContents(),
+        CAFE_ITEMS.filter(dish => dish.category === 'biriyani').map(dish => dish.name));
       assert.equal(await page.locator('#sweet-and-savoury article [lang=ml]').count(), 3);
     }
     for (const [width, height, size] of [[320,568,100],[390,844,100],[667,375,100],[1440,900,100],[390,844,200],[320,568,200],[768,1024,200],[1440,900,200]]) {
@@ -195,10 +193,9 @@ async function checkActions(page) {
   await page.waitForFunction(() => document.querySelectorAll('article').length === 1);
   await page.unrouteAll({behavior:'wait'});
   const item = page.locator('#malabar-biriyani');
-  await item.getByRole('button', {name:'Full ₹150'}).click();
-  assert.match(decodeURIComponent(await item.locator('a').getAttribute('href')), /Full Malabar Biriyani/);
-  await item.getByRole('button', {name:'Half ₹90'}).click();
-  assert.match(decodeURIComponent(await item.locator('a').getAttribute('href')), /Half Malabar Biriyani/);
+  assert.deepEqual(await item.locator('dt').allTextContents(), ['Half', 'Full']);
+  assert.deepEqual(await item.locator('dd').allTextContents(), ['₹90', '₹150']);
+  assert.equal(await item.locator('a').count(), 0);
   await item.locator('[aria-haspopup=dialog]').click();
   await page.locator('dialog[open] img').evaluate(img => img.decode());
   assert.doesNotMatch(await page.locator('dialog[open]').innerText(), /₹/);

@@ -1,10 +1,9 @@
-import Link from 'next/link';
 import { CONTACT_DETAILS, HOURS } from '@/constants';
 import Storefront from './Storefront';
 import styles from './AboutSection.module.css';
 
 export default function AboutSection() {
-  const { address, whatsapp } = CONTACT_DETAILS;
+  const { address } = CONTACT_DETAILS;
 
   return (
     <div id="about-serenity" className={styles.about}>
@@ -14,7 +13,6 @@ export default function AboutSection() {
           <h1>Kakkanad, <em>5 am.</em></h1>
           <p>Where do you go for a good breakfast when it’s still dark outside?</p>
           <p>That’s the question behind our little café. We open at five every morning for anyone who’s up early and hungry. You’ll find us under the gold sign near Civil Station.</p>
-          <Link href="/contact" className={styles.link}>Find the café ↗</Link>
         </div>
         <Storefront eager />
       </header>
@@ -27,9 +25,6 @@ export default function AboutSection() {
         <div className={styles.breakfastFeature}>
           <h3>One idli, one vada</h3>
           <p>Break through the crisp edge of a medu vada, then tear off a piece of soft, steamed idli. Ask us about the day’s chutney and sambar.</p>
-          <Link href="/cafe-menu#breakfast" className={styles.link}>
-            Browse breakfast favourites <span aria-hidden="true">↗</span>
-          </Link>
         </div>
       </section>
 
@@ -39,12 +34,10 @@ export default function AboutSection() {
           <div>
             <h3>Which biriyani today?</h3>
             <p>It’s worth asking at the counter. Our menu covers eight regional styles, from Kozhikode to Chettinad. The selection changes by day, and you can choose a Half or a Full portion.</p>
-            <Link href="/cafe-menu#category-biriyani" className={styles.link}>Explore the biriyani menu <span aria-hidden="true">↗</span></Link>
           </div>
           <div>
             <h3>One more chaaya</h3>
             <p>If you’re stopping in for tea before we close, try the crunch of a parippu vada or the soft banana inside a pazham pori.</p>
-            <Link href="/blog#sweet-and-savoury" className={styles.link}>Read the Food Guide <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>
@@ -55,11 +48,7 @@ export default function AboutSection() {
           {address.street}<br />
           {address.locality}, {address.city}, {address.state} {address.zipCode}
         </address>
-        <p>Open {HOURS.label}. Message us to check today’s selection.</p>
-        <div className={styles.actions}>
-          <Link href="/contact" className={styles.link}>Plan your visit <span aria-hidden="true">↗</span></Link>
-          <a href={whatsapp} className={styles.link}>Message on WhatsApp <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>Open {HOURS.label}.</p>
       </section>
     </div>
   );
